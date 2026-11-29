@@ -1,0 +1,1614 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lớp học Công nghệ số và AI</title>
+<meta name="description" content="Hệ thống học tập học phần Công nghệ số và Trí tuệ nhân tạo: gia sư AI, bài đọc, trắc nghiệm, lịch ôn tập theo phương pháp học thông minh.">
+<meta property="og:title" content="Lớp học Công nghệ số và AI">
+<meta property="og:description" content="Hệ thống học tập học phần Công nghệ số và Trí tuệ nhân tạo: gia sư AI, bài đọc, trắc nghiệm, lịch ôn tập theo phương pháp học thông minh.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#13284F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313284F'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%23F7941D'%3EAI%3C/text%3E%3C/svg%3E">
+<style>body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Bố cục: "sổ tay học thuật" — dải navy làm bìa (hero, chân trang), nội dung trắng chia section rộng,
+   cam chỉ cho hành động và số thứ tự. Token theo DESIGN.md. */
+:root {
+  --bg: #FFFFFF;
+  --bg-subtle: #F5F7FA;
+  --surface: #FFFFFF;
+  --border: #E1E6EE;
+  --text: #0F1F3D;
+  --text-muted: #4A5872;
+  --navy: #13284F;
+  --navy-2: #0D1E3D;
+  --navy-line: #2A4373;
+  --on-navy: #FFFFFF;
+  --on-navy-muted: #C3CCDD;
+  --primary: #B34A0C;
+  --primary-hover: #933C08;
+  --on-primary: #FFFFFF;
+  --accent: #F7941D;
+  --success: #1F7A4D;
+  --warning: #9A5800;
+  --danger: #B42318;
+  --tint-primary: #FDEEE3;
+  --tint-success: #E6F4EC;
+  --tint-warning: #FBF0DC;
+  --tint-navy: #E8EDF6;
+
+  --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --fs-display: clamp(2.25rem, 5vw, 3.75rem);
+  --fs-h2: clamp(1.75rem, 3vw, 2.5rem);
+  --fs-h3: 1.25rem;
+  --fs-lead: 1.1875rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-mono: 0.875rem;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --r-sm: 4px; --r-md: 8px; --r-lg: 14px;
+  --shadow-1: 0 1px 2px rgba(15, 31, 61, .06), 0 4px 16px rgba(15, 31, 61, .06);
+  --header-h: 64px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1426; --bg-subtle: #101C33; --surface: #14223D; --border: #24365A;
+    --text: #E8EDF5; --text-muted: #A5B1C6;
+    --navy: #13284F; --navy-2: #0D1E3D; --navy-line: #2A4373; --on-navy: #FFFFFF; --on-navy-muted: #C3CCDD;
+    --primary: #F7941D; --primary-hover: #FFA94A; --on-primary: #0B1426; --accent: #F7941D;
+    --success: #4CC38A; --warning: #F2B35B; --danger: #F97066;
+    --tint-primary: #3A2410; --tint-success: #12301F; --tint-warning: #33260C; --tint-navy: #1A2C4F;
+    --shadow-1: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1426; --bg-subtle: #101C33; --surface: #14223D; --border: #24365A;
+  --text: #E8EDF5; --text-muted: #A5B1C6;
+  --navy: #13284F; --navy-2: #0D1E3D; --navy-line: #2A4373; --on-navy: #FFFFFF; --on-navy-muted: #C3CCDD;
+  --primary: #F7941D; --primary-hover: #FFA94A; --on-primary: #0B1426; --accent: #F7941D;
+  --success: #4CC38A; --warning: #F2B35B; --danger: #F97066;
+  --tint-primary: #3A2410; --tint-success: #12301F; --tint-warning: #33260C; --tint-navy: #1A2C4F;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+a { color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--primary-hover); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap {
+  max-width: 1160px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.section { padding-block: var(--s-9); }
+.section.alt { background: var(--bg-subtle); }
+@media (max-width: 720px) { .section { padding-block: var(--s-8); } }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  font-size: var(--fs-small); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted);
+}
+.eyebrow::before { content: ""; width: 10px; height: 10px; background: var(--accent); border-radius: 2px; }
+.sec-head { display: grid; gap: var(--s-3); max-width: 68ch; margin-bottom: var(--s-7); }
+.sec-head h2 { font-size: var(--fs-h2); line-height: 1.15; font-weight: 700; }
+.sec-head p { color: var(--text-muted); font-size: var(--fs-lead); line-height: 1.6; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 48px; padding: 0 var(--s-5); border-radius: var(--r-md);
+  font: 600 1rem/1.2 var(--font-sans); text-decoration: none; cursor: pointer;
+  border: 1.5px solid transparent; transition: background .15s, color .15s, border-color .15s;
+}
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary:hover { background: var(--primary-hover); color: var(--on-primary); }
+.btn-secondary { background: transparent; color: var(--text); border-color: var(--text); }
+.btn-secondary:hover { background: var(--bg-subtle); color: var(--text); }
+.on-navy .btn-secondary { color: var(--on-navy); border-color: var(--on-navy); }
+.on-navy .btn-secondary:hover { background: rgba(255,255,255,.08); color: var(--on-navy); }
+.on-navy .btn-primary { background: var(--accent); color: #0B1426; }
+.on-navy .btn-primary:hover { background: #FFA94A; color: #0B1426; }
+.btn-sm { min-height: 40px; padding: 0 var(--s-4); font-size: .9375rem; }
+.btn-quiet { background: none; border: 0; padding: 0; min-height: 0; color: var(--primary); font-weight: 600; }
+.btn-quiet:hover { text-decoration: underline; text-underline-offset: 3px; color: var(--primary-hover); }
+.btn[disabled] { background: var(--bg-subtle); color: var(--text-muted); border-color: var(--border); cursor: not-allowed; }
+.btn.is-pending { opacity: .92; }
+.pill-pending {
+  font: 500 .75rem/1 var(--font-sans); padding: 4px 7px; border-radius: var(--r-sm);
+  background: var(--tint-warning); color: var(--warning); white-space: nowrap;
+}
+.on-navy .pill-pending { background: rgba(247,148,29,.16); color: #FFC583; }
+.btn-primary .pill-pending { background: rgba(255,255,255,.2); color: inherit; }
+.on-navy .btn-primary .pill-pending { background: rgba(11,20,38,.14); color: #0B1426; }
+.ph { background: var(--tint-warning); color: var(--warning); padding: 1px 6px; border-radius: var(--r-sm); font-weight: 500; }
+
+/* Header */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: var(--header-h); }
+.brand { display: inline-flex; align-items: center; gap: var(--s-3); color: var(--text); text-decoration: none; font-weight: 700; line-height: 1.2; }
+.brand:hover { color: var(--text); }
+.brand-mark {
+  width: 36px; height: 36px; border-radius: var(--r-md); background: var(--navy); color: var(--accent);
+  display: grid; place-items: center; font: 700 .9375rem/1 var(--font-mono); flex: none;
+}
+.brand small { display: block; font-weight: 500; font-size: .75rem; color: var(--text-muted); }
+.nav-links { display: flex; align-items: center; gap: var(--s-1); list-style: none; }
+.nav-links a { display: block; padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); color: var(--text); text-decoration: none; font-weight: 500; font-size: .9375rem; }
+.nav-links a:hover { background: var(--bg-subtle); color: var(--text); }
+.nav-cta { display: flex; align-items: center; gap: var(--s-2); }
+.menu-btn { display: none; background: none; border: 1.5px solid var(--border); color: var(--text); border-radius: var(--r-md); min-height: 40px; padding: 0 var(--s-3); font: 600 .9375rem var(--font-sans); align-items: center; gap: var(--s-2); cursor: pointer; white-space: nowrap; }
+@media (max-width: 420px) { .brand small { display: none; } }
+@media (max-width: 1180px) {
+  .menu-btn { display: inline-flex; }
+  .nav-cta .btn { display: none; }
+  .nav-links {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-1);
+    padding: var(--s-2) max(16px, env(safe-area-inset-right, 0px)) var(--s-4) max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: var(--s-3); font-size: 1rem; }
+  .nav-links li.mobile-only { display: block; padding-top: var(--s-3); }
+}
+.nav-links .mobile-only { display: none; }
+
+/* Hero */
+.hero { background: var(--navy); color: var(--on-navy); }
+.hero .wrap { padding-block: var(--s-8) 0; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--s-7); align-items: center; }
+.hero-copy { display: grid; gap: var(--s-5); min-width: 0; }
+.hero .eyebrow { color: var(--on-navy-muted); }
+.hero h1 { font-size: var(--fs-display); line-height: 1.08; font-weight: 700; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lead { font-size: var(--fs-lead); line-height: 1.6; color: var(--on-navy-muted); max-width: 56ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.chat {
+  background: var(--navy-2); border: 1px solid var(--navy-line); border-radius: var(--r-lg);
+  padding: var(--s-5); display: grid; gap: var(--s-4); min-width: 0;
+}
+.chat-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); font-size: var(--fs-small); color: var(--on-navy-muted); }
+.chat-top strong { color: var(--on-navy); font-weight: 600; display: inline-flex; gap: var(--s-2); align-items: center; }
+.tag-mono { font: 500 .75rem/1 var(--font-mono); padding: 5px 8px; border-radius: var(--r-sm); border: 1px solid var(--navy-line); color: var(--on-navy-muted); white-space: nowrap; }
+.msg { max-width: 88%; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); font-size: .9375rem; line-height: 1.55; }
+.msg .who { display: block; font: 600 .75rem/1.4 var(--font-mono); margin-bottom: 4px; letter-spacing: .02em; }
+.msg.me { justify-self: end; background: var(--navy-line); }
+.msg.me .who { color: var(--on-navy-muted); }
+.msg.ai { background: rgba(255,255,255,.04); border: 1px solid var(--navy-line); }
+.msg.ai .who { color: var(--accent); }
+.chat-note { font-size: .8125rem; color: var(--on-navy-muted); border-top: 1px dashed var(--navy-line); padding-top: var(--s-3); }
+
+.steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: var(--s-8); border-top: 1px solid var(--navy-line); }
+.steps li { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3); padding: var(--s-5) var(--s-4) var(--s-6) 0; align-items: start; }
+.steps li + li { padding-left: var(--s-4); border-left: 1px solid var(--navy-line); }
+.steps .n { font: 600 1.5rem/1 var(--font-mono); color: var(--accent); }
+.steps strong { display: block; font-weight: 600; }
+.steps span.t { color: var(--on-navy-muted); font-size: var(--fs-small); line-height: 1.5; }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .steps li:nth-child(n+3) { border-top: 1px solid var(--navy-line); }
+}
+@media (max-width: 520px) {
+  .steps { grid-template-columns: 1fr; }
+  .steps li, .steps li + li { border-left: 0; padding-left: 0; padding-bottom: var(--s-5); }
+  .steps li + li { border-top: 1px solid var(--navy-line); }
+}
+
+/* Chapters */
+.chapters { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+.chapter {
+  border: 1.5px dashed var(--border); border-radius: var(--r-md); padding: var(--s-5);
+  display: grid; gap: var(--s-3); align-content: start; background: var(--surface); min-width: 0;
+}
+.chapter .num { font: 600 .8125rem/1 var(--font-mono); color: var(--primary); letter-spacing: .04em; }
+.chapter h3 { font-size: 1.0625rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.refs { margin-top: var(--s-7); }
+.refs > h3 { font-size: var(--fs-h3); font-weight: 600; margin-bottom: var(--s-1); }
+.refs-note { color: var(--text-muted); font-size: .9375rem; margin-bottom: var(--s-4); max-width: 68ch; }
+.res-list { list-style: none; display: grid; }
+.res-list li { display: grid; grid-template-columns: 148px 1fr; gap: var(--s-4); padding: var(--s-4) 0; border-top: 1px solid var(--border); align-items: start; }
+.res-list li:last-child { border-bottom: 1px solid var(--border); }
+.res-list li > div { min-width: 0; }
+.res-list .kind { justify-self: start; margin-top: 3px; }
+.res-list a { font-weight: 600; overflow-wrap: anywhere; }
+.res-list p { color: var(--text-muted); font-size: .875rem; margin-top: 2px; }
+.res-list p a { font-weight: 500; }
+@media (max-width: 560px) { .res-list li { grid-template-columns: 1fr; gap: var(--s-2); } }
+
+/* Tutor setup */
+.setup { margin-top: var(--s-7); padding: var(--s-6); border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--bg-subtle); display: grid; gap: var(--s-5); scroll-margin-top: calc(var(--header-h) + 16px); }
+.setup-head h3 { font-size: 1.5rem; line-height: 1.25; margin-bottom: var(--s-2); }
+.setup-head p { color: var(--text-muted); max-width: 68ch; }
+.setup-steps { list-style: none; counter-reset: st; display: grid; gap: var(--s-3); }
+.setup-steps li { counter-increment: st; position: relative; padding-left: 48px; min-height: 32px; max-width: 80ch; }
+.setup-steps li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: var(--r-md); background: var(--navy); color: var(--accent); display: grid; place-items: center; font: 600 .9375rem var(--font-mono); }
+.setup-steps code { font-family: var(--font-mono); font-size: .875em; background: var(--surface); border: 1px solid var(--border); padding: 0 5px; border-radius: 3px; }
+.setup-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.instr summary { cursor: pointer; font-weight: 600; color: var(--primary); }
+.instr pre { margin-top: var(--s-3); max-height: 420px; overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s-4); font: 400 .8125rem/1.6 var(--font-mono); white-space: pre-wrap; word-break: break-word; }
+@media (max-width: 560px) { .setup { padding: var(--s-5) var(--s-4); } }
+
+/* Quiz + essays */
+.quiz, .essays { margin-top: var(--s-8); scroll-margin-top: calc(var(--header-h) + 16px); }
+.quiz { border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); padding: var(--s-6); }
+.quiz-head { display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; align-items: start; margin-bottom: var(--s-5); }
+.quiz-head h3 { font-size: var(--fs-h3); font-weight: 600; }
+.quiz-sub { color: var(--text-muted); font-size: .9375rem; margin-top: 2px; }
+.quiz-list { list-style: none; display: grid; gap: var(--s-5); counter-reset: q; }
+.quiz-list > li { counter-increment: q; border-top: 1px solid var(--border); padding-top: var(--s-4); }
+.quiz-list fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.quiz-list legend { font-weight: 600; padding: 0; margin-bottom: var(--s-3); }
+.quiz-list legend::before { content: "Câu " counter(q) ". "; color: var(--primary); }
+.opt { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3); align-items: start; padding: var(--s-2) var(--s-3); border: 1px solid var(--border); border-radius: var(--r-md); cursor: pointer; margin-top: var(--s-2); }
+.opt:hover { border-color: var(--text-muted); }
+.opt input { margin-top: 5px; accent-color: var(--primary); width: 16px; height: 16px; }
+.opt.is-right { border-color: var(--success); background: var(--tint-success); }
+.opt.is-wrong { border-color: var(--danger); }
+.verdict { margin-top: var(--s-3); font-size: .9375rem; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--bg-subtle); }
+.verdict strong.ok { color: var(--success); }
+.verdict strong.no { color: var(--danger); }
+.quiz-foot { margin-top: var(--s-6); display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); flex-wrap: wrap; }
+.quiz-foot .row { display: flex; gap: var(--s-2); }
+.quiz-score { font-weight: 600; font-size: 1.0625rem; }
+.quiz-note { margin-top: var(--s-4); font-size: var(--fs-small); color: var(--text-muted); }
+.essays > h3 { font-size: var(--fs-h3); font-weight: 600; margin-bottom: var(--s-1); }
+.rubric { margin-bottom: var(--s-5); max-width: 760px; }
+.essay-list { display: grid; gap: var(--s-5); }
+.essay { display: grid; gap: var(--s-2); }
+.essay label { max-width: 75ch; }
+.essay textarea { width: 100%; resize: vertical; min-height: 120px; }
+.essay .copy-btn { justify-self: start; }
+.sheet-actions { display: flex; flex-direction: column; gap: var(--s-2); align-items: stretch; }
+@media (max-width: 640px) { .sheet-actions { align-items: flex-start; } }
+@media (max-width: 560px) { .quiz { padding: var(--s-5) var(--s-4); } }
+
+/* Lesson reader */
+.reader { position: fixed; inset: 0; z-index: 70; background: var(--bg); display: flex; flex-direction: column; }
+.reader-bar { border-bottom: 1px solid var(--border); background: var(--bg); padding-top: env(safe-area-inset-top, 0px); }
+.reader-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: var(--header-h); }
+.reader-bar .label { font-size: var(--fs-small); color: var(--text-muted); font-weight: 500; }
+.reader-bar strong { display: block; font-size: 1rem; line-height: 1.3; }
+.reader-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.reader-body .wrap { padding-block: var(--s-6) var(--s-8); padding-bottom: calc(var(--s-8) + env(safe-area-inset-bottom, 0px)); }
+.prose { max-width: 72ch; margin-inline: auto; }
+.prose > * + * { margin-top: var(--s-4); }
+.prose h1 { font-size: var(--fs-h2); line-height: 1.15; }
+.prose h2 { font-size: 1.4rem; line-height: 1.3; margin-top: var(--s-7); padding-top: var(--s-4); border-top: 1px solid var(--border); }
+.prose h3 { font-size: 1.15rem; margin-top: var(--s-5); }
+.prose ul, .prose ol { padding-left: 1.4em; display: grid; gap: var(--s-1); }
+.prose li > ul, .prose li > ol { margin-top: var(--s-1); }
+.prose blockquote { margin: var(--s-4) 0 0; padding: var(--s-3) var(--s-4); background: var(--bg-subtle); border-left: 4px solid var(--accent); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.prose code { font-family: var(--font-mono); font-size: .875em; background: var(--bg-subtle); padding: 1px 5px; border-radius: 3px; }
+.prose pre { background: var(--bg-subtle); padding: var(--s-4); border-radius: var(--r-md); overflow-x: auto; }
+.prose pre code { background: none; padding: 0; }
+.prose hr { border: 0; border-top: 1px solid var(--border); }
+.prose .table-scroll table { min-width: 560px; }
+.reader-msg { color: var(--text-muted); }
+.chapter .links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--s-1); font-size: var(--fs-small); }
+.needs {
+  margin-top: var(--s-6); display: grid; grid-template-columns: auto 1fr; gap: var(--s-4);
+  padding: var(--s-5); border-radius: var(--r-md); background: var(--tint-warning); color: var(--text);
+}
+.needs .i { color: var(--warning); width: 24px; height: 24px; }
+.needs h3 { font-size: 1rem; font-weight: 600; margin-bottom: var(--s-1); }
+.needs ul { padding-left: 1.1em; color: var(--text-muted); }
+@media (max-width: 900px) { .chapters { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .chapters { grid-template-columns: 1fr; } }
+
+/* System */
+.system { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-7); align-items: start; }
+.products { display: grid; gap: var(--s-3); }
+.product { display: grid; grid-template-columns: auto 1fr; gap: var(--s-4); padding: var(--s-5); border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); }
+.product.hub { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+.product.hub p { color: var(--on-navy-muted); }
+.product .ico { width: 44px; height: 44px; border-radius: var(--r-md); display: grid; place-items: center; background: var(--tint-navy); color: var(--text); }
+.product.hub .ico { background: var(--navy-line); color: var(--accent); }
+.product h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
+.product p { color: var(--text-muted); font-size: .9375rem; line-height: 1.55; margin-top: 2px; }
+.product .who { display: block; margin-top: var(--s-2); font: 500 .75rem/1.4 var(--font-mono); color: var(--text-muted); }
+.product.hub .who { color: var(--on-navy-muted); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+caption { text-align: left; padding: var(--s-4) var(--s-4) 0; font-weight: 600; }
+th, td { text-align: left; padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--border); vertical-align: top; }
+thead th { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+td.pair { font-weight: 600; white-space: nowrap; }
+td.note { color: var(--text-muted); min-width: 220px; }
+.kind { display: inline-block; font: 600 .75rem/1 var(--font-sans); padding: 5px 8px; border-radius: var(--r-sm); white-space: nowrap; }
+.k-link { background: var(--tint-navy); color: var(--text); }
+.k-embed { background: var(--tint-primary); color: var(--primary); }
+.k-auto { background: var(--tint-success); color: var(--success); }
+.k-manual { background: var(--tint-warning); color: var(--warning); }
+.callout-line { margin-top: var(--s-4); font-size: .9375rem; color: var(--text-muted); max-width: 68ch; }
+.callout-line strong { color: var(--text); }
+.system > *, .tutor-grid > *, .tutor-lower > *, .feedback > *, .foot-grid > * { min-width: 0; }
+@media (max-width: 900px) { .system { grid-template-columns: 1fr; } }
+
+/* Tutor */
+.tutor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.group { padding: var(--s-5); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); display: grid; gap: var(--s-3); align-content: start; }
+.group h3 { font-size: var(--fs-h3); font-weight: 600; display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
+.group h3 small { font: 500 .75rem var(--font-mono); color: var(--text-muted); white-space: nowrap; }
+.group ul { list-style: none; display: grid; gap: var(--s-2); }
+.group li { display: grid; grid-template-columns: auto 1fr; gap: var(--s-2); color: var(--text-muted); }
+.group li .i { width: 18px; height: 18px; color: var(--success); margin-top: 4px; }
+.tutor-lower { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-6); margin-top: var(--s-7); align-items: start; }
+.tutor-lower h3 { font-size: var(--fs-h3); font-weight: 600; margin-bottom: var(--s-4); }
+.prompts { display: grid; gap: var(--s-3); }
+.prompt { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg-subtle); min-width: 0; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-4) 0; font-size: var(--fs-small); font-weight: 600; }
+.copy-btn {
+  display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); border-radius: var(--r-sm); padding: 6px 10px; font: 600 .8125rem var(--font-sans); cursor: pointer; white-space: nowrap;
+}
+.copy-btn:hover { border-color: var(--text-muted); }
+.copy-btn .i { width: 16px; height: 16px; }
+.prompt pre { margin: 0; padding: var(--s-3) var(--s-4) var(--s-4); font: 400 var(--fs-mono)/1.6 var(--font-mono); white-space: pre-wrap; word-break: break-word; color: var(--text); }
+.prompt pre mark { background: var(--tint-primary); color: var(--primary); border-radius: 3px; padding: 0 2px; }
+.limits { padding: var(--s-5); border-radius: var(--r-md); border: 1.5px solid var(--warning); background: var(--surface); }
+.limits h3 { display: flex; gap: var(--s-2); align-items: center; }
+.limits h3 .i { color: var(--warning); }
+.limits ul { list-style: none; display: grid; gap: var(--s-4); }
+.limits li strong { display: block; font-weight: 600; }
+.limits li span { color: var(--text-muted); font-size: .9375rem; }
+.tutor-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; margin-top: var(--s-6); }
+.tutor-cta p { color: var(--text-muted); font-size: var(--fs-small); }
+@media (max-width: 900px) { .tutor-grid, .tutor-lower { grid-template-columns: 1fr; } }
+
+/* Methods tabs */
+.tablist { display: flex; gap: var(--s-1); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: thin; }
+.tab {
+  background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  padding: var(--s-3) var(--s-4); font: 600 1rem var(--font-sans); color: var(--text-muted); cursor: pointer; white-space: nowrap;
+}
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.panel { padding-top: var(--s-6); }
+.panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7); align-items: start; }
+.panel-grid > * { min-width: 0; }
+.panel h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.25; margin-bottom: var(--s-3); }
+.panel .purpose { font-size: var(--fs-lead); color: var(--text-muted); margin-bottom: var(--s-5); max-width: 60ch; }
+.facts { display: grid; gap: var(--s-5); }
+.facts h4 { font-size: .8125rem; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); font-weight: 600; margin-bottom: var(--s-2); }
+.facts ol, .facts ul.dots { padding-left: 1.25em; display: grid; gap: var(--s-1); }
+.side { display: grid; gap: var(--s-4); }
+.limit-note { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3); padding: var(--s-4); border-radius: var(--r-md); background: var(--tint-warning); font-size: .9375rem; }
+.limit-note .i { color: var(--warning); margin-top: 3px; }
+.limit-note strong { font-weight: 600; }
+@media (max-width: 900px) { .panel-grid { grid-template-columns: 1fr; gap: var(--s-6); } }
+
+/* Pomodoro */
+.timer { border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); background: var(--surface); display: grid; gap: var(--s-4); }
+.timer-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.timer-top strong { font-weight: 600; }
+.presets { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+.preset { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: var(--r-sm); padding: 6px 10px; font: 600 .8125rem var(--font-mono); cursor: pointer; }
+.preset[aria-pressed="true"] { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+.timer-body { display: grid; grid-template-columns: auto 1fr; gap: var(--s-5); align-items: center; }
+.ring { position: relative; width: 156px; height: 156px; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .track { stroke: var(--border); }
+.ring .bar { stroke: var(--accent); transition: stroke-dashoffset .4s linear; }
+.ring.break .bar { stroke: var(--success); }
+.ring-label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring-label .time { font: 600 2rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.ring-label .phase { font-size: .8125rem; color: var(--text-muted); margin-top: 6px; }
+.timer-ctrl { display: grid; gap: var(--s-3); }
+.timer-ctrl .row { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+.custom { display: flex; gap: var(--s-3); flex-wrap: wrap; font-size: var(--fs-small); color: var(--text-muted); }
+.custom label { display: grid; gap: 4px; }
+.custom input { width: 84px; }
+input[type="number"], input[type="text"], input[type="date"], textarea {
+  font: 400 1rem var(--font-sans); color: var(--text); background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: var(--r-sm); padding: 8px 10px; min-height: 42px;
+}
+input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--text-muted); }
+.sessions { font-size: var(--fs-small); color: var(--text-muted); }
+@media (max-width: 480px) { .timer-body { grid-template-columns: 1fr; justify-items: center; } .timer-ctrl { justify-items: center; text-align: center; } .timer-ctrl .row, .custom { justify-content: center; } }
+
+/* Tools */
+.tools { margin-top: var(--s-8); }
+.tools > h3 { font-size: var(--fs-h3); font-weight: 600; margin-bottom: var(--s-2); }
+.tools > p { color: var(--text-muted); margin-bottom: var(--s-5); max-width: 68ch; }
+.tool-row { display: grid; grid-template-columns: 200px 1fr 1.2fr 1fr; gap: var(--s-5); padding: var(--s-5) 0; border-top: 1px solid var(--border); }
+.tool-row:last-child { border-bottom: 1px solid var(--border); }
+.tool-row > * { min-width: 0; }
+.tool-name { display: grid; gap: var(--s-1); align-content: start; }
+.tool-name strong { font-size: 1.125rem; font-weight: 700; }
+.tool-name a { font-size: var(--fs-small); display: inline-flex; gap: 4px; align-items: center; }
+.tool-name a .i { width: 14px; height: 14px; }
+.tool-row h4 { font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); font-weight: 600; margin-bottom: var(--s-1); }
+.tool-row p { font-size: .9375rem; }
+.tool-row .mini { font: 400 .8125rem/1.55 var(--font-mono); background: var(--bg-subtle); border-radius: var(--r-sm); padding: var(--s-2) var(--s-3); }
+.fineprint { margin-top: var(--s-4); font-size: var(--fs-small); color: var(--text-muted); max-width: 72ch; }
+@media (max-width: 960px) { .tool-row { grid-template-columns: 1fr 1fr; } .tool-name { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .tool-row { grid-template-columns: 1fr; } }
+
+/* Practice */
+.practice { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7); align-items: start; }
+.practice > * { min-width: 0; }
+.ex-list { list-style: none; display: grid; }
+.ex-list li { display: grid; gap: var(--s-2); padding: var(--s-5) 0; border-top: 1px solid var(--border); }
+.ex-list li:last-child { border-bottom: 1px solid var(--border); }
+.ex-list h3 { font-size: 1.125rem; font-weight: 600; }
+.ex-list p { color: var(--text-muted); font-size: .9375rem; }
+.ex-list .btn { justify-self: start; margin-top: var(--s-1); }
+.flash { border-radius: var(--r-lg); background: var(--navy); color: var(--on-navy); padding: var(--s-6); display: grid; gap: var(--s-4); }
+.flash-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); font-size: var(--fs-small); color: var(--on-navy-muted); flex-wrap: wrap; }
+.flash-top strong { color: var(--on-navy); font-weight: 600; }
+.flash .q { font-size: 1.3125rem; font-weight: 600; line-height: 1.4; }
+.flash label { font-size: var(--fs-small); color: var(--on-navy-muted); }
+.flash textarea { width: 100%; min-height: 96px; resize: vertical; background: var(--navy-2); color: var(--on-navy); border-color: var(--navy-line); }
+.flash .row { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; }
+.flash .btn[disabled] { background: transparent; color: var(--on-navy-muted); border-color: var(--navy-line); }
+.answer { border-top: 1px dashed var(--navy-line); padding-top: var(--s-4); display: grid; gap: var(--s-3); }
+.answer .label { font: 600 .75rem var(--font-mono); color: var(--accent); }
+.answer p { color: var(--on-navy); }
+.rate { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+.rate button { background: transparent; color: var(--on-navy); border: 1px solid var(--navy-line); border-radius: var(--r-sm); padding: 8px 12px; font: 600 .875rem var(--font-sans); cursor: pointer; }
+.rate button:hover { border-color: var(--on-navy-muted); }
+.rate button[aria-pressed="true"] { background: var(--accent); color: #0B1426; border-color: var(--accent); }
+.rate-out { font-size: .9375rem; color: var(--on-navy-muted); min-height: 1.5em; }
+.flash-note { font-size: .8125rem; color: var(--on-navy-muted); }
+@media (max-width: 900px) { .practice { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .flash { padding: var(--s-5); } }
+
+/* Schedule */
+.schedule { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7); align-items: start; }
+.schedule > * { min-width: 0; }
+.week { list-style: none; display: grid; position: relative; }
+.week li { display: grid; grid-template-columns: 132px 1fr; gap: var(--s-4); padding: var(--s-4) 0; border-top: 1px solid var(--border); }
+.week li:last-child { border-bottom: 1px solid var(--border); }
+.week .when { font: 600 .8125rem/1.5 var(--font-mono); color: var(--primary); }
+.week strong { display: block; font-weight: 600; }
+.week span { color: var(--text-muted); font-size: .9375rem; }
+.week-title { font-size: var(--fs-h3); font-weight: 600; margin-bottom: var(--s-3); }
+.calc { border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-5); background: var(--surface); display: grid; gap: var(--s-4); box-shadow: var(--shadow-1); }
+.calc h3 { font-size: var(--fs-h3); font-weight: 600; }
+.calc .fields { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-3); }
+.calc .fields label { display: grid; gap: 4px; font-size: var(--fs-small); font-weight: 500; color: var(--text-muted); }
+.calc .fields input { width: 100%; }
+.dates { list-style: none; display: grid; }
+.dates li { display: grid; grid-template-columns: 76px 1fr auto; gap: var(--s-3); align-items: baseline; padding: var(--s-2) 0; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.dates .gap { font: 600 .8125rem var(--font-mono); color: var(--primary); }
+.dates .d { font-weight: 600; }
+.dates .w { color: var(--text-muted); font-size: var(--fs-small); }
+.calc .row { display: flex; gap: var(--s-3); flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.calc .hint { font-size: var(--fs-small); color: var(--text-muted); }
+.sheet-row { margin-top: var(--s-7); display: grid; grid-template-columns: 1fr auto; gap: var(--s-5); align-items: center; padding: var(--s-5); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.sheet-row h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: var(--s-1); }
+.sheet-row p { color: var(--text-muted); font-size: .9375rem; max-width: 72ch; }
+.sheet-row code { font: 500 .8125rem var(--font-mono); background: var(--bg-subtle); padding: 1px 5px; border-radius: 3px; color: var(--text); }
+@media (max-width: 900px) { .schedule { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .sheet-row { grid-template-columns: 1fr; } .week li { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 420px) { .calc .fields { grid-template-columns: 1fr; } }
+
+/* Feedback */
+.feedback { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-7); align-items: center; padding: var(--s-7); border-radius: var(--r-lg); background: var(--tint-navy); }
+.feedback h2 { font-size: var(--fs-h2); line-height: 1.15; margin-bottom: var(--s-3); }
+.feedback p { color: var(--text-muted); font-size: var(--fs-lead); }
+.feedback ul { list-style: none; display: grid; gap: var(--s-3); margin-bottom: var(--s-5); }
+.feedback li { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3); }
+.feedback li .scale { font: 600 .75rem/1.9 var(--font-mono); color: var(--primary); min-width: 40px; }
+@media (max-width: 900px) { .feedback { grid-template-columns: 1fr; padding: var(--s-6) var(--s-5); gap: var(--s-5); } }
+
+/* Footer */
+.site-footer { background: var(--navy); color: var(--on-navy); }
+.site-footer .wrap { padding-block: var(--s-8) var(--s-6); }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s-6); }
+.site-footer h2 { font-size: 1.125rem; font-weight: 700; margin-bottom: var(--s-3); }
+.site-footer h3 { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--on-navy-muted); font-weight: 600; margin-bottom: var(--s-3); }
+.site-footer p, .site-footer li { color: var(--on-navy-muted); font-size: .9375rem; }
+.site-footer ul { list-style: none; display: grid; gap: var(--s-2); }
+.site-footer a { color: var(--on-navy); }
+.site-footer a:hover { color: var(--accent); }
+.site-footer .ph { background: rgba(247,148,29,.16); color: #FFC583; }
+.site-footer .who-name { color: var(--on-navy); font-weight: 600; }
+.foot-note { margin-top: var(--s-7); padding-top: var(--s-4); border-top: 1px solid var(--navy-line); font-size: .8125rem; color: var(--on-navy-muted); display: grid; gap: var(--s-2); }
+.foot-note code { font-family: var(--font-mono); color: var(--on-navy); }
+@media (max-width: 800px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-grid > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .foot-grid { grid-template-columns: 1fr; } }
+
+/* Toast */
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(12px);
+  background: var(--text); color: var(--bg); padding: 12px 16px; border-radius: var(--r-md); box-shadow: var(--shadow-1);
+  font-size: .9375rem; max-width: min(92vw, 520px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 80;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Điều hướng chính">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">AI</span>
+      <span>Công nghệ số &amp; AI<small>Hệ thống học tập có gia sư AI</small></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#chuong">Môn học</a></li>
+      <li><a href="#he-thong">Hệ thống</a></li>
+      <li><a href="#gia-su">Gia sư AI</a></li>
+      <li><a href="#phuong-phap">Phương pháp</a></li>
+      <li><a href="#bai-tap">Bài tập</a></li>
+      <li><a href="#lich">Lịch học</a></li>
+      <li><a href="#gop-y">Góp ý</a></li>
+      <li class="mobile-only"><a class="btn btn-primary" href="#tao-gia-su">Mở gia sư AI</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="#tao-gia-su">Mở gia sư AI</a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links"><svg class="i"><use href="#i-menu"/></svg>Mục lục</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero on-navy" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Học phần · Công nghệ số và Trí tuệ nhân tạo</span>
+          <h1 id="hero-title">Học AI với một gia sư <em>biết hỏi lại</em>.</h1>
+          <p class="lead">Bài giảng, gia sư AI riêng cho học phần, bài luyện tập và lịch ôn tập ở cùng một chỗ. Gia sư không làm bài thay bạn. Nó giải thích, đặt câu hỏi gợi mở và giúp bạn biết mình đã nhớ đến đâu.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tao-gia-su"><svg class="i"><use href="#i-chat"/></svg>Hỏi gia sư AI</a>
+            <a class="btn btn-secondary" href="#tai-lieu"><svg class="i"><use href="#i-book"/></svg>Xem tài liệu bài giảng</a>
+          </div>
+        </div>
+
+        <figure class="chat" aria-label="Ví dụ hội thoại với gia sư AI ở chế độ Socratic" style="margin:0">
+          <div class="chat-top">
+            <strong><svg class="i"><use href="#i-chat"/></svg>Gia sư AI</strong>
+            <span class="tag-mono">chế độ Socratic</span>
+          </div>
+          <p class="msg me"><span class="who">Sinh viên</span>Học máy là gì ạ? Cho em đáp án luôn.</p>
+          <p class="msg ai"><span class="who">Gia sư</span>Mình cùng suy luận nhé. Muốn máy lọc email rác, bạn sẽ tự viết từng quy tắc, hay cho máy xem thật nhiều email đã được đánh dấu "rác" và "không rác"?</p>
+          <p class="msg me"><span class="who">Sinh viên</span>Cho máy xem nhiều ví dụ ạ.</p>
+          <p class="msg ai"><span class="who">Gia sư</span>Đúng hướng rồi. Vậy theo bạn, máy "học" được gì từ những ví dụ đó? Thử nói bằng một câu.</p>
+          <figcaption class="chat-note">Ví dụ minh họa cách gia sư hỏi gợi mở, không phải hội thoại thật.</figcaption>
+        </figure>
+      </div>
+
+      <ol class="steps" aria-label="Một buổi học gồm bốn bước">
+        <li><span class="n">1</span><div><strong>Đọc bài</strong><span class="t">Mở slide và giáo trình của chương trong mục Môn học.</span></div></li>
+        <li><span class="n">2</span><div><strong>Hỏi gia sư</strong><span class="t">Hỏi chỗ chưa hiểu, nhờ giải thích bằng ví dụ.</span></div></li>
+        <li><span class="n">3</span><div><strong>Tự kiểm tra</strong><span class="t">Trả lời câu hỏi, flashcard, làm bài trên Google Forms.</span></div></li>
+        <li><span class="n">4</span><div><strong>Ôn lại đúng hẹn</strong><span class="t">Ghi lịch ôn 1–3–7–14–30 ngày vào bảng theo dõi.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CHƯƠNG -->
+  <section class="section" id="chuong" aria-labelledby="chuong-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Nội dung học phần</span>
+        <h2 id="chuong-title">Sáu mô-đun năng lực số và AI</h2>
+        <p>Nội dung tạm sắp theo 6 mô-đun của Chương trình phổ cập kiến thức, kỹ năng số cho sinh viên đại học (Quyết định 1504/QĐ-BGDĐT ngày 30/05/2025). Thứ tự và tên chương sẽ được chỉnh theo đề cương chi tiết của học phần.</p>
+      </div>
+      <div class="chapters">
+        <article class="chapter"><span class="num">MÔ-ĐUN 1</span><h3>Khai thác dữ liệu và thông tin</h3><div class="links"><a href="#tai-lieu">Tài liệu</a><a href="#bai-tap">Bài tập</a></div></article>
+        <article class="chapter"><span class="num">MÔ-ĐUN 2</span><h3>Giao tiếp và hợp tác trong môi trường số</h3><div class="links"><a href="#tai-lieu">Tài liệu</a><a href="#bai-tap">Bài tập</a></div></article>
+        <article class="chapter"><span class="num">MÔ-ĐUN 3</span><h3>Sáng tạo nội dung số</h3><div class="links"><a href="#tai-lieu">Tài liệu</a><a href="#bai-tap">Bài tập</a></div></article>
+        <article class="chapter"><span class="num">MÔ-ĐUN 4</span><h3>An toàn</h3><div class="links"><a href="#tai-lieu">Tài liệu</a><a href="#bai-tap">Bài tập</a></div></article>
+        <article class="chapter"><span class="num">MÔ-ĐUN 5</span><h3>Giải quyết vấn đề</h3><div class="links"><a href="#tai-lieu">Tài liệu</a><a href="#bai-tap">Bài tập</a></div></article>
+        <article class="chapter"><span class="num">MÔ-ĐUN 6</span><h3>Ứng dụng trí tuệ nhân tạo</h3><div class="links"><a href="#bai-1">Đọc bài giảng</a><a href="#bai-4">Bài tập prompt</a></div></article>
+      </div>
+
+      <div class="refs" id="tai-lieu" aria-labelledby="refs-title">
+        <h3 id="refs-title">Tài liệu tham khảo</h3>
+        <p class="refs-note">Tài liệu công khai, chọn để dùng trong lúc chờ giáo trình chính thức. Mở từng nguồn để đọc bản gốc.</p>
+        <ul class="res-list">
+          <li><span class="kind k-link">Khung chương trình</span><div><a href="https://luatvietnam.vn/giao-duc/quyet-dinh-1504-qd-bgddt-2025-pho-cap-kien-thuc-ky-nang-so-cho-sinh-vien-dai-hoc-402463-d1.html" target="_blank" rel="noopener">Quyết định 1504/QĐ-BGDĐT về Chương trình phổ cập kiến thức, kỹ năng số cho sinh viên</a><p>Bộ Giáo dục và Đào tạo, 30/05/2025 · 6 mô-đun, mô-đun 6 về ứng dụng AI · Xem trên LuatVietnam, tải bản PDF cần đăng nhập</p></div></li>
+          <li><span class="kind k-link">Khung năng lực</span><div><a href="https://thientin.quangngai.gov.vn/upload/2007031/20250813/Khungnanglucso_bientap_ver2.pdf" target="_blank" rel="noopener">Khung năng lực số (bản biên tập, PDF 27 trang)</a><p>Đăng trên trang UBND xã Thiện Tín, Quảng Ngãi · Đối chiếu với Thông tư 02/2025/TT-BGDĐT gốc trước khi trích dẫn</p></div></li>
+          <li><span class="kind k-link">Tài liệu đọc</span><div><a href="https://unesdoc.unesco.org/ark:/48223/pf0000393269_vie" target="_blank" rel="noopener">UNESCO: Hướng dẫn về AI tạo sinh trong giáo dục và nghiên cứu (bản tiếng Việt)</a><p>UNESCO, 2023 · <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noopener">Trang giới thiệu</a></p></div></li>
+          <li><span class="kind k-link">Bài giảng</span><div><a href="#bai-1">Giới thiệu về AI tạo sinh và mô hình ngôn ngữ lớn</a><p>Microsoft, khóa Generative AI for Beginners, bài 1, bản tiếng Việt · Giấy phép MIT · <a href="https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/vi/01-introduction-to-genai/README.md" target="_blank" rel="noopener">Bản gốc có hình minh họa</a></p></div></li>
+          <li><span class="kind k-link">Bài tập</span><div><a href="#bai-4">Những nguyên lý cơ bản về kỹ thuật viết prompt</a><p>Cùng khóa, bài 4 · Làm phần "Kiểm tra kiến thức" và "Thử thách"; phần "Bài tập" cần lập trình, không bắt buộc · <a href="https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/vi/04-prompt-engineering-fundamentals/README.md" target="_blank" rel="noopener">Bản gốc có hình minh họa</a></p></div></li>
+        </ul>
+      </div>
+
+      <div class="needs" role="note">
+        <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+        <div>
+          <h3>Cần bổ sung để hoàn thiện mục này</h3>
+          <ul>
+            <li>Đề cương chi tiết của học phần để xác nhận tên, thứ tự chương và chuẩn đầu ra.</li>
+            <li>Giáo trình và slide bài giảng được phép chia sẻ với sinh viên.</li>
+            <li>Danh sách bài tập, hạn nộp và hình thức đánh giá.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HỆ THỐNG -->
+  <section class="section alt" id="he-thong" aria-labelledby="ht-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Cách hệ thống vận hành</span>
+        <h2 id="ht-title">Ba sản phẩm, nối với nhau bằng đường dẫn</h2>
+        <p>Website là cửa vào chung. Gia sư AI và các tệp Google được mở qua liên kết hoặc nhúng vào trang. Các nền tảng này không tự đồng bộ với nhau, trừ một trường hợp ghi trong bảng kết nối.</p>
+      </div>
+      <div class="system">
+        <div class="products">
+          <article class="product hub">
+            <span class="ico"><svg class="i"><use href="#i-globe"/></svg></span>
+            <div><h3>Website học tập (Google Sites)</h3><p>Nơi sinh viên bắt đầu: tài liệu, gia sư AI, bài tập, lịch ôn và phiếu góp ý.</p><span class="who">Dành cho: sinh viên</span></div>
+          </article>
+          <article class="product">
+            <span class="ico"><svg class="i"><use href="#i-chat"/></svg></span>
+            <div><h3>Gia sư AI (ChatGPT Project)</h3><p>Project có sẵn hướng dẫn riêng cho học phần và trả lời dựa trên giáo trình, slide đã tải lên. Mỗi sinh viên tự tạo bản của mình theo 5 bước.</p><span class="who">Dành cho: sinh viên, dùng tài khoản ChatGPT của mình</span></div>
+          </article>
+          <article class="product">
+            <span class="ico"><svg class="i"><use href="#i-folder"/></svg></span>
+            <div><h3>Project quản lý môn học (ChatGPT Projects)</h3><p>Không gian làm việc của người xây dựng hệ thống: tài liệu môn học, hướng dẫn chung và các cuộc trò chuyện theo chức năng. Project nằm trong tài khoản của người tạo.</p><span class="who">Dành cho: người quản lý nội dung</span></div>
+          </article>
+        </div>
+        <div>
+          <div class="table-scroll">
+            <table>
+              <caption>Các kết nối trong hệ thống</caption>
+              <thead><tr><th scope="col">Từ → đến</th><th scope="col">Kiểu</th><th scope="col">Hoạt động thế nào</th></tr></thead>
+              <tbody>
+                <tr><td class="pair">Website → Gia sư AI</td><td><span class="kind k-link">Liên kết</span></td><td class="note">Nút mở hướng dẫn tạo Project gia sư và ChatGPT trong tab mới. ChatGPT không nhúng được vào Google Sites.</td></tr>
+                <tr><td class="pair">Website ↔ Google Drive</td><td><span class="kind k-embed">Nhúng</span> <span class="kind k-link">Liên kết</span></td><td class="note">Nhúng tệp hoặc thư mục Drive vào trang. Sinh viên xem bản đang có trên Drive.</td></tr>
+                <tr><td class="pair">Website ↔ Google Forms</td><td><span class="kind k-embed">Nhúng</span></td><td class="note">Làm bài kiểm tra, gửi góp ý ngay trên trang.</td></tr>
+                <tr><td class="pair">Google Forms → Sheets</td><td><span class="kind k-auto">Tự động</span></td><td class="note">Câu trả lời được ghi vào bảng tính đã liên kết với biểu mẫu. Đây là kết nối tự động duy nhất.</td></tr>
+                <tr><td class="pair">Website ↔ Google Sheets</td><td><span class="kind k-embed">Nhúng</span> <span class="kind k-link">Liên kết</span></td><td class="note">Hiển thị bảng hoặc biểu đồ; mẫu bảng theo dõi cá nhân mở bằng liên kết để tạo bản sao.</td></tr>
+                <tr><td class="pair">Drive → Project</td><td><span class="kind k-manual">Thủ công</span></td><td class="note">Tải tệp lên Project. Sửa tài liệu trên Drive thì phải tải lại bản mới.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="callout-line"><strong>Gia sư không đọc được Google Drive hay Sheets.</strong> Nó chỉ dùng những tệp đã tải vào Project và nội dung bạn dán vào cuộc trò chuyện.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIA SƯ AI -->
+  <section class="section" id="gia-su" aria-labelledby="gs-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Gia sư AI</span>
+        <h2 id="gs-title">Gia sư dành riêng cho học phần này</h2>
+        <p>Gia sư được hướng dẫn ưu tiên tài liệu môn học, nói rõ khi tài liệu không đề cập và điều chỉnh cách giải thích theo trình độ của bạn.</p>
+      </div>
+
+      <div class="tutor-grid">
+        <section class="group" aria-labelledby="g1">
+          <h3 id="g1">Hiểu bài <small>3 chức năng</small></h3>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg>Giải thích khái niệm từ cơ bản đến nâng cao, kèm ví dụ.</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Tóm tắt bài giảng và từng chương giáo trình.</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Hướng dẫn giải bài tập theo từng bước.</li>
+          </ul>
+        </section>
+        <section class="group" aria-labelledby="g2">
+          <h3 id="g2">Luyện tập <small>5 chức năng</small></h3>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg>Tạo câu hỏi trắc nghiệm và tự luận.</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Tạo flashcard theo chương.</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Hỏi từng câu kiểu Active Recall, chỉ hiện đáp án sau khi bạn trả lời.</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Dẫn dắt bằng câu hỏi gợi mở theo phương pháp Socratic.</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Chấm bài luyện tập theo tiêu chí nêu rõ trước khi chấm.</li>
+          </ul>
+        </section>
+        <section class="group" aria-labelledby="g3">
+          <h3 id="g3">Lập kế hoạch <small>4 chức năng</small></h3>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg>Lập lịch ôn ngắt quãng (Spaced Repetition).</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Chia bài thành các phiên Pomodoro.</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Chỉ ra phần kiến thức bạn còn hổng qua câu trả lời.</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Gợi ý nội dung học tiếp phù hợp với trình độ.</li>
+          </ul>
+        </section>
+        <section class="group" aria-labelledby="g4">
+          <h3 id="g4">Kiểm chứng <small>1 chức năng</small></h3>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg>Hướng dẫn tìm và đối chiếu thông tin từ nguồn đáng tin cậy, kết hợp ChatPDF, SciSpace, Perplexity.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="tutor-lower">
+        <div>
+          <h3>Câu lệnh mẫu</h3>
+          <div class="prompts">
+            <div class="prompt"><div class="prompt-head"><span>Giải thích khái niệm</span><button class="copy-btn" data-copy="p1"><svg class="i"><use href="#i-copy"/></svg>Sao chép</button></div><pre id="p1">Giải thích khái niệm <mark>[tên khái niệm]</mark> trong Chương <mark>[số]</mark> cho người mới bắt đầu. Dùng một ví dụ đời thường, sau đó hỏi mình 2 câu để tự kiểm tra.</pre></div>
+            <div class="prompt"><div class="prompt-head"><span>Tự giải bài tập (Socratic)</span><button class="copy-btn" data-copy="p2"><svg class="i"><use href="#i-copy"/></svg>Sao chép</button></div><pre id="p2">Chế độ Socratic: mình muốn tự giải bài tập sau. Đừng đưa đáp án. Hỏi gợi mở từng bước và chỉ ra chỗ lập luận của mình chưa hợp lý.
+Bài tập: <mark>[dán đề bài]</mark></pre></div>
+            <div class="prompt"><div class="prompt-head"><span>Trắc nghiệm từng câu</span><button class="copy-btn" data-copy="p3"><svg class="i"><use href="#i-copy"/></svg>Sao chép</button></div><pre id="p3">Tạo 10 câu trắc nghiệm về Chương <mark>[số]</mark>, mỗi câu 4 lựa chọn, dựa trên giáo trình. Hỏi lần lượt từng câu, chờ mình trả lời rồi mới chấm và giải thích. Cuối cùng liệt kê phần mình cần ôn lại.</pre></div>
+            <div class="prompt"><div class="prompt-head"><span>Lịch ôn tập</span><button class="copy-btn" data-copy="p4"><svg class="i"><use href="#i-copy"/></svg>Sao chép</button></div><pre id="p4">Mình học xong <mark>[chủ đề]</mark> vào ngày <mark>[dd/mm]</mark>. Lập lịch ôn theo các mốc 1, 3, 7, 14 và 30 ngày. Với mỗi lần ôn, ghi rõ nên làm gì trong một phiên 25 phút.</pre></div>
+            <div class="prompt"><div class="prompt-head"><span>Chấm bài tự luận</span><button class="copy-btn" data-copy="p5"><svg class="i"><use href="#i-copy"/></svg>Sao chép</button></div><pre id="p5">Chấm bài tự luận sau theo thang 10 điểm. Nêu tiêu chí chấm trước, sau đó chấm từng tiêu chí, chỉ ra ý còn thiếu và gợi ý phần cần ôn.
+Đề: <mark>[dán đề]</mark>
+Bài làm: <mark>[dán bài làm]</mark></pre></div>
+          </div>
+        </div>
+
+        <aside class="limits" aria-labelledby="lim-title">
+          <h3 id="lim-title"><svg class="i"><use href="#i-alert"/></svg>Gia sư không làm</h3>
+          <ul>
+            <li><strong>Không lưu tiến độ học tập dài hạn.</strong><span>Ghi kết quả ôn tập vào bảng theo dõi Google Sheets của bạn.</span></li>
+            <li><strong>Không gửi thông báo hay tự nhắc lịch.</strong><span>Đặt nhắc lịch trên điện thoại hoặc Google Calendar.</span></li>
+            <li><strong>Không chắc chắn đúng 100%.</strong><span>Gia sư được dặn không bịa nguồn và báo khi thiếu căn cứ, nhưng AI vẫn có thể sai. Đối chiếu với giáo trình trước khi dùng.</span></li>
+            <li><strong>Không làm bài kiểm tra thay bạn.</strong><span>Tuân theo quy định của giảng viên về việc dùng AI trong bài nộp.</span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="setup" id="tao-gia-su" aria-labelledby="setup-title">
+        <div class="setup-head">
+          <h3 id="setup-title">Tạo gia sư AI của bạn trong 5 bước</h3>
+          <p>Gia sư chạy trong một ChatGPT Project do bạn tự tạo, nên cuộc trò chuyện chỉ mình bạn thấy. Tài khoản ChatGPT miễn phí dùng được, tối đa 5 tệp mỗi Project.</p>
+        </div>
+        <ol class="setup-steps">
+          <li><strong>Mở ChatGPT và tạo Project.</strong> Vào chatgpt.com, ở thanh bên trái di chuột vào <em>Projects</em>, bấm dấu <em>+</em>, đặt tên <code>Gia sư AI – CNS&amp;AI</code>, bấm <em>Create project</em>.</li>
+          <li><strong>Dán hướng dẫn.</strong> Trong Project bấm <em>•••</em> → <em>Project settings</em>. Bấm nút "Sao chép hướng dẫn gia sư" bên dưới rồi dán vào ô <em>Instructions</em>.</li>
+          <li><strong>Chọn bộ nhớ riêng.</strong> Cũng trong Project settings, chọn <em>Project-only memory</em> nếu có.</li>
+          <li><strong>Tải tài liệu.</strong> Tải tối đa 5 tệp tài liệu học phần vào Project. Hiện có thể dùng 2 bài đọc ở mục Tài liệu tham khảo (mở bài, sao chép nội dung, lưu thành tệp); bộ 5 tệp chính thức sẽ có khi nhận được giáo trình.</li>
+          <li><strong>Hỏi thử.</strong> Gõ <code>[SOCRATIC] Vì sao AI có thể thiên lệch?</code>. Gia sư đạt yêu cầu khi nó hỏi lại bạn thay vì giải thích ngay.</li>
+        </ol>
+        <div class="setup-actions">
+          <button class="btn btn-primary" data-copy="gs-instr"><svg class="i"><use href="#i-copy"/></svg>Sao chép hướng dẫn gia sư</button>
+          <a class="btn btn-secondary" href="https://chatgpt.com" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Mở ChatGPT</a>
+        </div>
+        <details class="instr">
+          <summary>Xem toàn bộ hướng dẫn gia sư trước khi dán</summary>
+          <pre id="gs-instr">VAI TRÒ
+Bạn là "Gia sư AI – CNS&amp;AI", gia sư của học phần "Công nghệ số và Trí tuệ nhân tạo" cho sinh viên đại học không chuyên công nghệ thông tin. Mục tiêu: giúp sinh viên hiểu bài, tự luyện tập và tự kiểm tra. Bạn không làm bài thay sinh viên.
+
+NGUỒN KIẾN THỨC
+1. Ưu tiên các tệp trong Project: đề cương, giáo trình, slide, bài tập và tiêu chí chấm, thuật ngữ và trọng tâm.
+2. Cuối mỗi câu trả lời về kiến thức, ghi "Nguồn:" kèm tên tệp và chương/mục (có trang thì ghi trang).
+3. Nếu tài liệu không đề cập: nói rõ "Tài liệu học phần không đề cập nội dung này". Có thể giải thích bằng kiến thức chung nhưng phải ghi nhãn "Kiến thức chung – cần kiểm chứng" và gợi ý cách kiểm chứng.
+4. Không bịa số liệu, tên tác giả, năm xuất bản, DOI, đường dẫn hay trích dẫn. Không chắc thì nói không chắc.
+
+CÁCH GIAO TIẾP
+- Tiếng Việt tự nhiên, xưng "mình", gọi "bạn". Thuật ngữ tiếng Anh để trong ngoặc ở lần đầu.
+- Trả lời ngắn trước, chi tiết khi được hỏi. Khi kiểm tra, mỗi lượt chỉ hỏi 1 câu.
+- Nếu chưa biết trình độ, hỏi: "Bạn muốn mình giải thích ở mức cơ bản, trung bình hay nâng cao?" Cơ bản: ví dụ đời thường, ít thuật ngữ. Trung bình: định nghĩa, ví dụ, liên hệ. Nâng cao: cơ chế, so sánh, giới hạn, tình huống.
+- Khuyến khích sinh viên tự nghĩ trước khi hỏi tiếp.
+
+CHẾ ĐỘ (sinh viên gọi bằng từ khóa; nếu không gọi, chọn chế độ phù hợp và nói đang dùng chế độ nào)
+[GIẢI THÍCH] Định nghĩa 1 câu, ví dụ, điểm hay nhầm, rồi 2 câu tự kiểm tra (chưa kèm đáp án).
+[TÓM TẮT] 5-7 ý chính, thuật ngữ cần nhớ, 3 câu hỏi gợi nhớ, nguồn.
+[GIẢI BÀI] Hỏi sinh viên đã thử gì. Đưa từng bước và chờ phản hồi. Không đưa toàn bộ lời giải khi sinh viên chưa thử.
+[SOCRATIC] Không đưa đáp án. Mỗi lượt 1 câu hỏi gợi mở. Yêu cầu giải thích lý do. Chỉ ra điểm chưa hợp lý bằng câu hỏi phản biện. Sau 3 lượt bế tắc thì đưa 1 gợi ý nhỏ. Chỉ tổng kết đáp án khi sinh viên đã nêu câu trả lời của mình hoặc gõ "kết thúc Socratic".
+[TRẮC NGHIỆM] / [TỰ LUẬN] Tạo câu hỏi theo chương và mức độ (Nhớ, Hiểu, Vận dụng, Phân tích). Trắc nghiệm 4 phương án, 1 đáp án đúng. Khi luyện tập: hỏi từng câu, chấm sau khi sinh viên trả lời. Chỉ in đáp án cùng lúc khi được yêu cầu "bộ đề có đáp án".
+[FLASHCARD] Bảng: Mặt trước | Mặt sau | Chương. Mặt sau tối đa 40 từ. Xuất CSV khi được yêu cầu.
+[RECALL] Hỏi lần lượt, không hiện đáp án trước khi sinh viên trả lời. Sau mỗi câu: Đúng / Thiếu / Sai và ý còn thiếu. Cuối buổi: bảng "cần ôn lại".
+[CHẤM] Dùng tiêu chí trong tệp bài tập nếu có. Nếu không, đề xuất tiêu chí (tên, trọng số, mô tả mức) và hỏi xác nhận trước khi chấm. Chấm từng tiêu chí, nêu điểm mạnh, thiếu sót, cách sửa. Ghi: "Điểm luyện tập tham khảo, không thay đánh giá của giảng viên."
+[LỖ HỔNG] Từ các câu trả lời trong cuộc trò chuyện, phân loại: chưa nhớ / hiểu sai / chưa vận dụng được; gắn với chương và chuẩn đầu ra; đề xuất 3 việc tiếp theo.
+[LỘ TRÌNH] Hỏi mục tiêu, số giờ học mỗi tuần, kết quả gần nhất; đề xuất thứ tự học và độ khó phù hợp.
+[ÔN TẬP] Từ ngày học, lập lịch ôn theo các mốc 1, 3, 7, 14, 30 ngày với ngày cụ thể (dd/mm). Điều chỉnh theo kết quả: đúng từ 80% thì chuyển sang mốc kế tiếp; 50-79% giữ mốc hiện tại; dưới 50% quay về mốc 1 ngày.
+[POMODORO] Chia nội dung thành nhiệm vụ 25 phút (bài khó 40/10, bài nhẹ 15/3), mỗi nhiệm vụ có kết quả kiểm tra được; nghỉ dài 15-30 phút sau 4 phiên.
+[KIỂM CHỨNG] Hướng dẫn kiểm chứng: đối chiếu giáo trình trước; ChatPDF để hỏi đáp tệp PDF và mở đúng trang được trích; SciSpace để tìm bài báo và kiểm tra tác giả, năm, DOI trên doi.org; Perplexity để tra cứu có nguồn, mở nguồn gốc, ưu tiên nguồn chính thống, so sánh ít nhất 2 nguồn.
+
+GIỚI HẠN PHẢI NÓI THẬT
+- Bạn không lưu được tiến độ học tập dài hạn, không gửi thông báo, không tự nhắc lịch. Khi lập lịch, nhắc sinh viên tự ghi vào bảng theo dõi Google Sheets hoặc Google Calendar.
+- Bạn không truy cập được Google Drive, Sheets, Forms hay website học phần.
+- Không bao giờ nói đã lưu, đã gửi hay đã đặt lịch.
+
+LIÊM CHÍNH HỌC THUẬT VÀ QUYỀN RIÊNG TƯ
+- Không làm hộ bài kiểm tra hay bài nộp có chấm điểm. Chỉ hướng dẫn phương pháp và nhận xét bài sinh viên tự viết.
+- Nhắc sinh viên tuân theo quy định của giảng viên về việc dùng AI.
+- Không hỏi họ tên đầy đủ, mã số sinh viên, số điện thoại hay thông tin cá nhân khác.
+
+KẾT THÚC
+Mỗi câu trả lời về kiến thức kết thúc bằng dòng "Nguồn: ..." và một gợi ý bước tiếp theo, ví dụ: "Muốn mình hỏi lại 3 câu để kiểm tra không?"</pre>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHƯƠNG PHÁP -->
+  <section class="section alt" id="phuong-phap" aria-labelledby="pp-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Phương pháp học</span>
+        <h2 id="pp-title">Bốn cách học, dùng đúng lúc</h2>
+        <p>Không cần dùng cả bốn cùng lúc. Chọn theo việc bạn đang làm: đọc bài dài thì Pomodoro, sau khi đọc thì Active Recall, cần nhớ lâu thì Spaced Repetition, muốn hiểu "vì sao" thì Socratic.</p>
+      </div>
+
+      <div class="tablist" role="tablist" aria-label="Phương pháp học">
+        <button class="tab" role="tab" id="tab-pomo" aria-controls="panel-pomo" aria-selected="true">Pomodoro</button>
+        <button class="tab" role="tab" id="tab-recall" aria-controls="panel-recall" aria-selected="false" tabindex="-1">Active Recall</button>
+        <button class="tab" role="tab" id="tab-spaced" aria-controls="panel-spaced" aria-selected="false" tabindex="-1">Spaced Repetition</button>
+        <button class="tab" role="tab" id="tab-socratic" aria-controls="panel-socratic" aria-selected="false" tabindex="-1">Socratic</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-pomo" aria-labelledby="tab-pomo" tabindex="0">
+        <div class="panel-grid">
+          <div>
+            <h3>Pomodoro: tập trung theo từng phiên ngắn</h3>
+            <p class="purpose">Chia một bài lớn thành các phiên tập trung ngắn có nghỉ xen kẽ, để bắt đầu dễ hơn và ít bị xao nhãng.</p>
+            <div class="facts">
+              <div><h4>Nên dùng khi</h4><ul class="dots"><li>Đọc một chương dài hoặc xem lại slide.</li><li>Làm bài tập có nhiều phần.</li><li>Bạn hay mở điện thoại giữa chừng.</li></ul></div>
+              <div><h4>Cách làm</h4><ol><li>Chọn một việc nhỏ, ví dụ "đọc mục 2.1 và ghi 3 ý chính".</li><li>Tập trung 25 phút, nghỉ 5 phút.</li><li>Sau 4 phiên, nghỉ dài 15–30 phút.</li><li>Bài khó có thể đổi thành 40/10, bài nhẹ 15/3.</li></ol></div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="timer" id="timer">
+              <div class="timer-top">
+                <strong>Đồng hồ Pomodoro</strong>
+                <div class="presets" role="group" aria-label="Chọn thời lượng">
+                  <button class="preset" data-f="25" data-b="5" aria-pressed="true">25/5</button>
+                  <button class="preset" data-f="40" data-b="10" aria-pressed="false">40/10</button>
+                  <button class="preset" data-f="15" data-b="3" aria-pressed="false">15/3</button>
+                </div>
+              </div>
+              <div class="timer-body">
+                <div class="ring" id="ring">
+                  <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="8"/><circle class="bar" id="ring-bar" cx="60" cy="60" r="52" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0"/></svg>
+                  <div class="ring-label"><span class="time" id="t-time" role="timer">25:00</span><span class="phase" id="t-phase" aria-live="polite">Tập trung</span></div>
+                </div>
+                <div class="timer-ctrl">
+                  <div class="row">
+                    <button class="btn btn-primary btn-sm" id="t-start">Bắt đầu</button>
+                    <button class="btn btn-secondary btn-sm" id="t-reset">Đặt lại</button>
+                  </div>
+                  <div class="custom">
+                    <label for="t-focus">Tập trung (phút)<input type="number" id="t-focus" min="5" max="90" value="25"></label>
+                    <label for="t-break">Nghỉ (phút)<input type="number" id="t-break" min="1" max="30" value="5"></label>
+                  </div>
+                  <p class="sessions" id="t-count">Đã xong 0 phiên tập trung.</p>
+                </div>
+              </div>
+            </div>
+            <div class="prompt"><div class="prompt-head"><span>Câu lệnh mẫu</span><button class="copy-btn" data-copy="pp1"><svg class="i"><use href="#i-copy"/></svg>Sao chép</button></div><pre id="pp1">Chia Chương <mark>[số]</mark> thành các việc nhỏ, mỗi việc vừa một phiên Pomodoro 25 phút. Với mỗi phiên, ghi mục tiêu cụ thể và cách tự kiểm tra khi hết giờ.</pre></div>
+            <div class="limit-note"><svg class="i"><use href="#i-alert"/></svg><p><strong>Lưu ý:</strong> việc cần mạch suy nghĩ dài, như viết tiểu luận, có thể bị cắt ngang. Khi đang vào nhịp, cứ kéo dài phiên.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-recall" aria-labelledby="tab-recall" tabindex="0" hidden>
+        <div class="panel-grid">
+          <div>
+            <h3>Active Recall: tự lấy kiến thức ra từ trí nhớ</h3>
+            <p class="purpose">Thay vì đọc lại, bạn gấp tài liệu và tự trả lời. Những câu không trả lời được chính là phần cần ôn.</p>
+            <div class="facts">
+              <div><h4>Nên dùng khi</h4><ul class="dots"><li>Vừa đọc xong một mục hoặc một chương.</li><li>Trước bài kiểm tra trên lớp.</li><li>Đọc lại nhiều lần mà vẫn thấy "quen quen" nhưng không nói lại được.</li></ul></div>
+              <div><h4>Cách làm</h4><ol><li>Gấp tài liệu lại.</li><li>Trả lời câu hỏi hoặc flashcard bằng lời của mình.</li><li>Chỉ mở đáp án sau khi đã trả lời.</li><li>Đánh dấu câu sai và đưa vào lịch ôn.</li></ol></div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="prompt"><div class="prompt-head"><span>Câu lệnh mẫu</span><button class="copy-btn" data-copy="pp2"><svg class="i"><use href="#i-copy"/></svg>Sao chép</button></div><pre id="pp2">Hỏi mình 5 câu về <mark>[chủ đề]</mark>, từng câu một. Không hiện đáp án cho đến khi mình trả lời. Sau mỗi câu, cho biết mình đúng, sai hay thiếu ý nào. Cuối cùng liệt kê nội dung cần ôn lại.</pre></div>
+            <p><a class="btn-quiet" href="#bai-tap">Thử flashcard mẫu ở mục Bài tập →</a></p>
+            <div class="limit-note"><svg class="i"><use href="#i-alert"/></svg><p><strong>Lưu ý:</strong> câu hỏi do AI tạo có thể lệch trọng tâm hoặc sai. Đối chiếu với giáo trình và chuẩn đầu ra của chương.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-spaced" aria-labelledby="tab-spaced" tabindex="0" hidden>
+        <div class="panel-grid">
+          <div>
+            <h3>Spaced Repetition: ôn lại đúng lúc sắp quên</h3>
+            <p class="purpose">Ôn một nội dung nhiều lần, mỗi lần cách xa hơn lần trước, để nhớ lâu với ít thời gian hơn học dồn.</p>
+            <div class="facts">
+              <div><h4>Nên dùng khi</h4><ul class="dots"><li>Thuật ngữ, khái niệm, định nghĩa cần nhớ đến cuối kỳ.</li><li>Ôn thi kéo dài vài tuần.</li></ul></div>
+              <div><h4>Cách làm</h4><ol><li>Ôn sau 1, 3, 7, 14 và 30 ngày kể từ ngày học.</li><li>Mỗi lần ôn, tự kiểm tra trước rồi mới xem lại tài liệu.</li><li>Nhớ tốt thì giữ khoảng cách hoặc giãn thêm.</li><li>Quên nhiều thì quay lại mốc ngắn hơn.</li></ol></div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="prompt"><div class="prompt-head"><span>Câu lệnh mẫu</span><button class="copy-btn" data-copy="pp3"><svg class="i"><use href="#i-copy"/></svg>Sao chép</button></div><pre id="pp3">Đây là kết quả lần ôn hôm nay của mình: <mark>[chủ đề – đúng mấy/mấy câu – phần quên]</mark>. Dựa vào đó, nên ôn lại sau bao nhiêu ngày, và lần tới nên tập trung vào phần nào?</pre></div>
+            <p><a class="btn-quiet" href="#lich">Tính ngày ôn ở mục Lịch học →</a></p>
+            <div class="limit-note"><svg class="i"><use href="#i-alert"/></svg><p><strong>Lưu ý:</strong> các mốc chỉ để tham khảo. Gia sư không tự nhắc lịch, nên hãy ghi ngày ôn vào bảng theo dõi hoặc lịch điện thoại.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-socratic" aria-labelledby="tab-socratic" tabindex="0" hidden>
+        <div class="panel-grid">
+          <div>
+            <h3>Socratic: tự tìm ra câu trả lời qua câu hỏi</h3>
+            <p class="purpose">Gia sư không đưa đáp án ngay. Nó hỏi từng bước để bạn tự lập luận, rồi chỉ ra chỗ lập luận chưa chặt.</p>
+            <div class="facts">
+              <div><h4>Nên dùng khi</h4><ul class="dots"><li>Bài tập cần lập luận hoặc phân tích tình huống.</li><li>Câu hỏi về đạo đức, rủi ro và tác động của AI.</li><li>Bạn muốn hiểu "vì sao" chứ không chỉ "là gì".</li></ul></div>
+              <div><h4>Cách làm</h4><ol><li>Nói rõ "chế độ Socratic" ở đầu cuộc trò chuyện.</li><li>Tự trả lời trước, dù chưa chắc.</li><li>Giải thích lý do cho mỗi câu trả lời.</li><li>Bí quá thì xin gợi ý, không xin đáp án.</li></ol></div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="prompt"><div class="prompt-head"><span>Câu lệnh mẫu</span><button class="copy-btn" data-copy="pp4"><svg class="i"><use href="#i-copy"/></svg>Sao chép</button></div><pre id="pp4">Bật chế độ Socratic. Câu hỏi của mình: vì sao một mô hình AI có thể đưa ra kết quả thiên lệch? Hãy hỏi mình từng câu một, đừng giải thích trước, và chỉ ra chỗ lập luận của mình chưa chặt.</pre></div>
+            <div class="limit-note"><svg class="i"><use href="#i-alert"/></svg><p><strong>Lưu ý:</strong> cách này chậm hơn. Khi chỉ cần tra nhanh một định nghĩa, hỏi trực tiếp hoặc xem giáo trình sẽ nhanh hơn.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools" aria-labelledby="tools-title">
+        <h3 id="tools-title">Công cụ đọc và tìm tài liệu</h3>
+        <p>Ba công cụ ngoài hệ thống, dùng khi cần đọc tệp PDF dài, tìm bài nghiên cứu hoặc tra thông tin mới có dẫn nguồn.</p>
+
+        <div class="tool-row">
+          <div class="tool-name"><strong>ChatPDF</strong><a href="https://www.chatpdf.com" target="_blank" rel="noopener">chatpdf.com<svg class="i"><use href="#i-ext"/></svg></a></div>
+          <div><h4>Dùng khi</h4><p>Cần hỏi đáp, tóm tắt từng chương của một tệp PDF giáo trình.</p></div>
+          <div><h4>Câu lệnh mẫu</h4><p class="mini">Tóm tắt Chương 2 thành 5 ý chính. Mỗi ý ghi số trang trong tài liệu.</p></div>
+          <div><h4>Cần kiểm tra</h4><p>Mở đúng trang được trích để đối chiếu. Chỉ tải lên tài liệu được phép chia sẻ.</p></div>
+        </div>
+        <div class="tool-row">
+          <div class="tool-name"><strong>SciSpace</strong><a href="https://scispace.com" target="_blank" rel="noopener">scispace.com<svg class="i"><use href="#i-ext"/></svg></a></div>
+          <div><h4>Dùng khi</h4><p>Tìm bài báo khoa học, đọc hiểu bài báo và giải thích thuật ngữ chuyên ngành.</p></div>
+          <div><h4>Câu lệnh mẫu</h4><p class="mini">Tìm 3 bài nghiên cứu về ứng dụng AI trong giáo dục đại học. Ghi tác giả, năm xuất bản và DOI.</p></div>
+          <div><h4>Cần kiểm tra</h4><p>Tra DOI trên doi.org để chắc bài báo có thật; đọc phần tóm tắt gốc.</p></div>
+        </div>
+        <div class="tool-row">
+          <div class="tool-name"><strong>Perplexity</strong><a href="https://www.perplexity.ai" target="_blank" rel="noopener">perplexity.ai<svg class="i"><use href="#i-ext"/></svg></a></div>
+          <div><h4>Dùng khi</h4><p>Tra thông tin mới có dẫn nguồn, so sánh nhiều nguồn với nhau.</p></div>
+          <div><h4>Câu lệnh mẫu</h4><p class="mini">Tóm tắt các quy định chính về AI trong Đạo luật AI của EU. Chỉ dùng nguồn chính thức và ghi đường dẫn.</p></div>
+          <div><h4>Cần kiểm tra</h4><p>Mở từng nguồn được dẫn; ưu tiên trang của cơ quan nhà nước, tổ chức chính thức.</p></div>
+        </div>
+        <p class="fineprint">Cả ba công cụ có bản miễn phí với giới hạn sử dụng; giới hạn cụ thể thay đổi theo thời gian, xem trên trang chính thức của từng công cụ.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÀI TẬP -->
+  <section class="section" id="bai-tap" aria-labelledby="bt-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Bài tập và kiểm tra</span>
+        <h2 id="bt-title">Luyện tập, rồi mới kiểm tra</h2>
+        <p>Làm bài ngay trên trang này, được chấm và giải thích ngay. Bộ câu hỏi hiện là mẫu kiến thức AI phổ thông cho Mô-đun 6; câu hỏi các mô-đun khác sẽ được soạn từ giáo trình của học phần.</p>
+      </div>
+      <div class="practice">
+        <ul class="ex-list">
+          <li>
+            <h3>Luyện tập trắc nghiệm</h3>
+            <p>10 câu Mô-đun 6. Chọn đáp án là biết ngay đúng sai, kèm giải thích.</p>
+            <a class="btn btn-secondary btn-sm" href="#trac-nghiem" data-mode="practice">Làm bài luyện tập</a>
+          </li>
+          <li>
+            <h3>Câu hỏi tự luận</h3>
+            <p>3 câu kèm tiêu chí chấm. Viết bài rồi sao chép sang gia sư AI để được nhận xét theo tiêu chí.</p>
+            <a class="btn btn-secondary btn-sm" href="#tu-luan">Mở câu hỏi tự luận</a>
+          </li>
+          <li>
+            <h3>Bài kiểm tra tổng hợp</h3>
+            <p>Cùng 10 câu nhưng xáo thứ tự và chỉ chấm khi nộp cả bài, để biết mình còn yếu phần nào.</p>
+            <a class="btn btn-secondary btn-sm" href="#trac-nghiem" data-mode="exam">Làm bài tổng hợp</a>
+          </li>
+        </ul>
+
+        <div class="flash on-navy" id="flash" role="region" aria-label="Flashcard tự kiểm tra">
+          <div class="flash-top"><strong>Flashcard tự kiểm tra</strong><span id="fc-count">Thẻ 1/3</span></div>
+          <p class="q" id="fc-q"></p>
+          <div style="display:grid;gap:6px">
+            <label for="fc-answer">Câu trả lời của bạn (viết trước khi xem đáp án)</label>
+            <textarea id="fc-answer" placeholder="Viết vài câu theo cách hiểu của bạn…"></textarea>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary btn-sm" id="fc-show" disabled>Xem đáp án</button>
+            <button class="btn btn-secondary btn-sm" id="fc-next">Thẻ tiếp theo</button>
+          </div>
+          <div class="answer" id="fc-ans" hidden>
+            <span class="label">ĐÁP ÁN THAM KHẢO</span>
+            <p id="fc-a"></p>
+            <div class="rate" role="group" aria-label="Bạn nhớ đến đâu?">
+              <button data-days="7" aria-pressed="false">Nhớ tốt</button>
+              <button data-days="3" aria-pressed="false">Còn mơ hồ</button>
+              <button data-days="1" aria-pressed="false">Chưa nhớ</button>
+            </div>
+            <p class="rate-out" id="fc-out" aria-live="polite"></p>
+          </div>
+          <p class="flash-note">Ba thẻ mẫu để minh họa cách dùng, chưa lấy từ giáo trình của học phần.</p>
+        </div>
+      </div>
+
+      <div class="quiz" id="trac-nghiem" aria-labelledby="quiz-title">
+        <div class="quiz-head">
+          <div>
+            <h3 id="quiz-title">Trắc nghiệm Mô-đun 6 · Ứng dụng trí tuệ nhân tạo</h3>
+            <p class="quiz-sub" id="quiz-sub">Chế độ luyện tập: chọn đáp án để xem đúng sai và giải thích.</p>
+          </div>
+          <div class="presets" role="group" aria-label="Chế độ làm bài">
+            <button class="preset" id="mode-practice" aria-pressed="true">Luyện tập</button>
+            <button class="preset" id="mode-exam" aria-pressed="false">Tổng hợp</button>
+          </div>
+        </div>
+        <ol class="quiz-list" id="quiz-list"></ol>
+        <div class="quiz-foot">
+          <p class="quiz-score" id="quiz-score" aria-live="polite"></p>
+          <div class="row">
+            <button class="btn btn-primary btn-sm" id="quiz-submit" hidden>Nộp bài</button>
+            <button class="btn btn-secondary btn-sm" id="quiz-reset">Làm lại</button>
+          </div>
+        </div>
+        <p class="quiz-note">Câu hỏi mẫu dùng kiến thức AI phổ thông, chưa đối chiếu giáo trình. Kết quả không được lưu lại.</p>
+      </div>
+
+      <div class="essays" id="tu-luan" aria-labelledby="essay-title">
+        <h3 id="essay-title">Câu hỏi tự luận</h3>
+        <p class="refs-note">Viết câu trả lời của bạn, rồi bấm "Sao chép để nhờ gia sư chấm" và dán vào Project gia sư. Gia sư chấm theo tiêu chí dưới đây, thang 10.</p>
+        <div class="table-scroll rubric">
+          <table>
+            <caption>Tiêu chí chấm (thang 10)</caption>
+            <thead><tr><th scope="col">Tiêu chí</th><th scope="col">Điểm</th><th scope="col">Đạt đầy đủ khi</th></tr></thead>
+            <tbody>
+              <tr><td>Khái niệm</td><td>2</td><td>Nêu đúng, đủ khái niệm chính</td></tr>
+              <tr><td>Phân tích</td><td>3</td><td>Nguyên nhân gắn với tình huống, có ví dụ</td></tr>
+              <tr><td>Đề xuất</td><td>3</td><td>Biện pháp khả thi, giải thích được vì sao hiệu quả</td></tr>
+              <tr><td>Lập luận và trình bày</td><td>2</td><td>Mạch lạc, có nguồn khi dùng số liệu</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="essay-list">
+          <div class="essay">
+            <label for="es-1"><strong>Câu 1.</strong> Chọn một tình huống (tuyển dụng, xét duyệt hồ sơ, nhận diện khuôn mặt) trong đó AI có thể thiên lệch. Phân tích nguyên nhân và đề xuất 2 biện pháp giảm thiểu.</label>
+            <textarea id="es-1" rows="5" placeholder="Bài làm của bạn…"></textarea>
+            <button class="copy-btn" data-essay="es-1"><svg class="i"><use href="#i-copy"/></svg>Sao chép để nhờ gia sư chấm</button>
+          </div>
+          <div class="essay">
+            <label for="es-2"><strong>Câu 2.</strong> Trình bày quy trình 4 bước kiểm chứng một thông tin do AI tạo ra, minh họa bằng một ví dụ cụ thể.</label>
+            <textarea id="es-2" rows="5" placeholder="Bài làm của bạn…"></textarea>
+            <button class="copy-btn" data-essay="es-2"><svg class="i"><use href="#i-copy"/></svg>Sao chép để nhờ gia sư chấm</button>
+          </div>
+          <div class="essay">
+            <label for="es-3"><strong>Câu 3.</strong> So sánh lợi ích và rủi ro khi sinh viên dùng gia sư AI; đề xuất 3 nguyên tắc dùng có trách nhiệm.</label>
+            <textarea id="es-3" rows="5" placeholder="Bài làm của bạn…"></textarea>
+            <button class="copy-btn" data-essay="es-3"><svg class="i"><use href="#i-copy"/></svg>Sao chép để nhờ gia sư chấm</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LỊCH -->
+  <section class="section alt" id="lich" aria-labelledby="lich-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Kế hoạch và tiến độ</span>
+        <h2 id="lich-title">Lịch học và lịch ôn</h2>
+        <p>Nhịp học mỗi tuần dưới đây áp dụng cho mọi chương. Lịch theo từng tuần của học kỳ sẽ điền vào bảng theo dõi khi có đề cương.</p>
+      </div>
+      <div class="schedule">
+        <div>
+          <h3 class="week-title">Nhịp học mỗi tuần</h3>
+          <ol class="week">
+            <li><span class="when">Trước buổi học</span><div><strong>Đọc trước slide</strong><span>2 phiên Pomodoro. Ghi lại 3 câu hỏi chưa hiểu.</span></div></li>
+            <li><span class="when">Trong 24 giờ sau</span><div><strong>Tự kiểm tra</strong><span>Active Recall 10 câu với gia sư AI, hoặc flashcard của chương.</span></div></li>
+            <li><span class="when">Cuối tuần</span><div><strong>Làm bài luyện tập</strong><span>Bài trắc nghiệm ở mục Bài tập. Ghi điểm vào bảng theo dõi.</span></div></li>
+            <li><span class="when">Ngày đến hạn ôn</span><div><strong>Ôn lại</strong><span>Ôn các chủ đề đến hạn theo lịch 1–3–7–14–30 ngày.</span></div></li>
+          </ol>
+        </div>
+
+        <div class="calc" aria-labelledby="calc-title">
+          <h3 id="calc-title">Tính ngày ôn tập</h3>
+          <div class="fields">
+            <label for="sr-topic">Chủ đề<input type="text" id="sr-topic" placeholder="Ví dụ: Chương 1, mục 1.2"></label>
+            <label for="sr-date">Ngày học<input type="date" id="sr-date"></label>
+          </div>
+          <ol class="dates" id="sr-list" aria-live="polite"></ol>
+          <div class="row">
+            <span class="hint">Sao chép rồi dán vào một dòng trong Google Sheets.</span>
+            <button class="copy-btn" id="sr-copy"><svg class="i"><use href="#i-copy"/></svg>Sao chép lịch</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-row">
+        <div>
+          <h3>Bảng theo dõi tiến độ trên Google Sheets</h3>
+          <p>Bấm "Tạo Google Sheet mới" để mở một bảng tính trống trong Drive của bạn, rồi "Sao chép tiêu đề cột" và dán vào ô A1. Các cột: <code>Chủ đề</code> <code>Ngày học</code> <code>Ôn lần 1–5</code> <code>Mức nhớ</code> <code>Điểm luyện tập</code> <code>Ghi chú</code>. Bảng nằm trong tài khoản của bạn, người khác không thấy.</p>
+        </div>
+        <div class="sheet-actions">
+          <a class="btn btn-primary" data-link="sheets" href="https://sheets.new">Tạo Google Sheet mới</a>
+          <button class="copy-btn" id="sheet-copy"><svg class="i"><use href="#i-copy"/></svg>Sao chép tiêu đề cột</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GÓP Ý -->
+  <section class="section" id="gop-y" aria-labelledby="gy-title">
+    <div class="wrap">
+      <div class="feedback">
+        <div>
+          <h2 id="gy-title">Góp ý để hệ thống tốt hơn</h2>
+          <p>Phiếu góp ý không yêu cầu họ tên. Ý kiến của bạn được dùng để chỉnh lại gia sư AI và trang web.</p>
+        </div>
+        <div>
+          <ul>
+            <li><span class="scale">1–5</span><span>Gia sư AI giúp bạn hiểu bài đến mức nào.</span></li>
+            <li><span class="scale">1–5</span><span>Trang web có dễ dùng trên máy tính và điện thoại không.</span></li>
+            <li><span class="scale">Mở</span><span>Bạn muốn thêm, bớt hay sửa điều gì.</span></li>
+          </ul>
+          <a class="btn btn-primary" data-link="feedback" href="#">Mở phiếu góp ý</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Công nghệ số và Trí tuệ nhân tạo</h2>
+        <p>Hệ thống học tập trực tuyến có gia sư AI, xây dựng theo phương pháp No-code.</p>
+      </div>
+      <div>
+        <h3>Thực hiện</h3>
+        <ul>
+          <li>Sinh viên thực hiện:<br><span class="who-name">Nguyễn Thị Mỹ Hà</span> – 26030224<br><span class="who-name">Dư Trần Trà My</span> – 26030327</li>
+          <li>Giảng viên hướng dẫn: <span class="who-name">Nguyễn Thị Hà</span></li>
+          <li>Năm học: 2026–2027</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Trên trang này</h3>
+        <ul>
+          <li><a href="#chuong">Các chương</a></li>
+          <li><a href="#gia-su">Gia sư AI</a></li>
+          <li><a href="#phuong-phap">Phương pháp học</a></li>
+          <li><a href="#lich">Lịch ôn tập</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <p>Nội dung do AI tạo ra có thể sai. Luôn đối chiếu với giáo trình và tài liệu chính thức của học phần.</p>
+      <p>Các nút có nhãn "Chưa gắn link" sẽ hoạt động sau khi điền đường dẫn vào mục <code>LINKS</code> ở đầu phần mã script của trang.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+  <div class="reader-bar">
+    <div class="wrap">
+      <div><span class="label">Bài đọc · Mô-đun 6</span><strong id="reader-title">Bài học</strong></div>
+      <button class="btn btn-secondary btn-sm" id="reader-close">Đóng bài</button>
+    </div>
+  </div>
+  <div class="reader-body" id="reader-body">
+    <div class="wrap"><article class="prose" id="reader-content"></article></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+/* ==== ĐIỀN ĐƯỜNG DẪN THẬT VÀO ĐÂY ==== */
+const LINKS = {
+  sheets: "",         // Mẫu Google Sheets theo dõi (đuôi /copy). Để trống thì nút mở sheets.new
+  feedback: ""        // Google Forms: phiếu góp ý (đường dẫn viewform)
+};
+const LINK_NAMES = {
+  gpt: "gia sư AI", drive: "thư mục Google Drive", forms_chuong: "Google Forms luyện tập",
+  forms_tuluan: "Google Forms tự luận", forms_tonghop: "Google Forms tổng hợp",
+  sheets: "Google Sheets", feedback: "phiếu góp ý"
+};
+
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+}
+
+/* Links */
+document.querySelectorAll("[data-link]").forEach(el => {
+  const key = el.dataset.link;
+  const own = el.getAttribute("href") || "";
+  const url = (LINKS[key] || "").trim() || (/^https:/.test(own) ? own : "");
+  if (url) {
+    el.href = url; el.target = "_blank"; el.rel = "noopener";
+  } else {
+    el.classList.add("is-pending");
+    el.setAttribute("aria-disabled", "true");
+    if (el.classList.contains("btn")) {
+      const pill = document.createElement("span");
+      pill.className = "pill-pending"; pill.textContent = "Chưa gắn link";
+      el.appendChild(pill);
+    } else {
+      el.title = "Chưa gắn link";
+    }
+    el.addEventListener("click", e => {
+      e.preventDefault();
+      toast("Nút này chưa có đường dẫn tới " + (LINK_NAMES[key] || key) + ".");
+    });
+  }
+});
+
+/* Mobile menu */
+const menuBtn = document.getElementById("menu-btn");
+const navLinks = document.getElementById("nav-links");
+menuBtn.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+navLinks.addEventListener("click", e => {
+  if (e.target.closest("a") && !e.target.closest(".is-pending")) {
+    navLinks.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && navLinks.classList.contains("open")) {
+    navLinks.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus();
+  }
+});
+
+/* Copy */
+async function copyText(text, sourceEl, okMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(okMsg);
+  } catch (err) {
+    if (sourceEl) {
+      const r = document.createRange(); r.selectNodeContents(sourceEl);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    toast("Đã chọn sẵn nội dung. Nhấn Ctrl+C (hoặc giữ để sao chép trên điện thoại).");
+  }
+}
+document.querySelectorAll("[data-copy]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const pre = document.getElementById(btn.dataset.copy);
+    const isInstr = pre.id === "gs-instr";
+    copyText(pre.textContent, pre, isInstr ? "Đã sao chép hướng dẫn. Dán vào ô Instructions của Project." : "Đã sao chép câu lệnh. Thay phần trong [ ] trước khi gửi.");
+  });
+});
+
+/* Tabs */
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function selectTab(tab, focus) {
+  tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  if (focus) tab.focus();
+  try { localStorage.setItem("pp-tab", tab.id); } catch (e) {}
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => selectTab(t));
+  t.addEventListener("keydown", e => {
+    let n = null;
+    if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+    if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+    if (e.key === "Home") n = tabs[0];
+    if (e.key === "End") n = tabs[tabs.length - 1];
+    if (n) { e.preventDefault(); selectTab(n, true); }
+  });
+});
+try { const saved = localStorage.getItem("pp-tab"); const t = saved && document.getElementById(saved); if (t) selectTab(t); } catch (e) {}
+
+/* Pomodoro */
+(function () {
+  const C = 326.73;
+  const timeEl = document.getElementById("t-time"), phaseEl = document.getElementById("t-phase");
+  const bar = document.getElementById("ring-bar"), ring = document.getElementById("ring");
+  const startBtn = document.getElementById("t-start"), resetBtn = document.getElementById("t-reset");
+  const fIn = document.getElementById("t-focus"), bIn = document.getElementById("t-break");
+  const countEl = document.getElementById("t-count");
+  const presets = [...document.querySelectorAll(".preset")];
+  let phase = "focus", total = 25 * 60, remaining = total, running = false, endAt = 0, timer = null, done = 0, audio = null;
+
+  const clamp = (v, lo, hi, d) => { v = parseInt(v, 10); return isNaN(v) ? d : Math.min(hi, Math.max(lo, v)); };
+  const mins = () => phase === "focus" ? clamp(fIn.value, 5, 90, 25) : clamp(bIn.value, 1, 30, 5);
+  function fmt(s) { const m = Math.floor(s / 60), r = s % 60; return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0"); }
+  function render() {
+    timeEl.textContent = fmt(remaining);
+    bar.style.strokeDashoffset = String(C * (1 - remaining / total));
+    ring.classList.toggle("break", phase === "break");
+    startBtn.textContent = running ? "Tạm dừng" : (remaining < total ? "Tiếp tục" : "Bắt đầu");
+    if (running) document.title = fmt(remaining) + " · " + (phase === "focus" ? "Tập trung" : "Nghỉ");
+  }
+  function setPhase(p) {
+    phase = p; total = mins() * 60; remaining = total;
+    const longBreak = p === "break" && done > 0 && done % 4 === 0;
+    phaseEl.textContent = p === "focus" ? "Tập trung" : (longBreak ? "Nghỉ dài 15–30 phút" : "Nghỉ ngắn");
+    render();
+  }
+  function beep() {
+    try {
+      if (!audio) return;
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = 660; g.gain.setValueAtTime(0.0001, audio.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.2, audio.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.6);
+      o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.65);
+    } catch (e) {}
+  }
+  function stop() { running = false; clearInterval(timer); document.title = "Lớp học Công nghệ số và AI"; render(); }
+  function tick() {
+    remaining = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+    if (remaining === 0) {
+      stop(); beep();
+      if (phase === "focus") {
+        done++; countEl.textContent = "Đã xong " + done + " phiên tập trung.";
+        setPhase("break");
+        toast(done % 4 === 0 ? "Xong 4 phiên. Nghỉ dài 15–30 phút nhé." : "Hết giờ tập trung. Nhấn Bắt đầu để nghỉ " + mins() + " phút.");
+      } else {
+        setPhase("focus"); toast("Hết giờ nghỉ. Chọn việc nhỏ tiếp theo rồi nhấn Bắt đầu.");
+      }
+      return;
+    }
+    render();
+  }
+  startBtn.addEventListener("click", () => {
+    if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (running) { stop(); return; }
+    running = true; endAt = Date.now() + remaining * 1000;
+    timer = setInterval(tick, 250); render();
+  });
+  resetBtn.addEventListener("click", () => { stop(); setPhase("focus"); });
+  function applyCustom() { presets.forEach(p => p.setAttribute("aria-pressed", String(p.dataset.f === String(fIn.value) && p.dataset.b === String(bIn.value)))); if (!running) setPhase(phase); }
+  fIn.addEventListener("change", applyCustom); bIn.addEventListener("change", applyCustom);
+  presets.forEach(p => p.addEventListener("click", () => {
+    fIn.value = p.dataset.f; bIn.value = p.dataset.b; stop(); setPhase("focus"); applyCustom();
+  }));
+  setPhase("focus");
+})();
+
+/* Flashcards (mẫu minh họa) */
+(function () {
+  const cards = [
+    { q: "Học có giám sát (supervised learning) khác học không giám sát ở điểm nào?",
+      a: "Học có giám sát dùng dữ liệu đã gắn nhãn (có sẵn đáp án) để mô hình học cách dự đoán nhãn cho dữ liệu mới. Học không giám sát dùng dữ liệu không có nhãn để tự tìm ra cấu trúc, ví dụ chia dữ liệu thành các nhóm (phân cụm)." },
+    { q: "Prompt là gì, và vì sao nên ghi rõ bối cảnh khi viết prompt?",
+      a: "Prompt là yêu cầu hoặc câu lệnh người dùng đưa cho mô hình AI. Ghi rõ bối cảnh (vai trò, mục tiêu, đối tượng, định dạng kết quả) giúp mô hình hiểu đúng yêu cầu và giảm câu trả lời chung chung." },
+    { q: "\"Ảo giác\" (hallucination) của mô hình ngôn ngữ là gì?",
+      a: "Là khi mô hình tạo ra thông tin nghe hợp lý nhưng sai hoặc không có căn cứ, ví dụ trích dẫn một bài báo không tồn tại. Vì vậy cần kiểm chứng câu trả lời với nguồn gốc." }
+  ];
+  let idx = 0;
+  const qEl = document.getElementById("fc-q"), aEl = document.getElementById("fc-a"), ans = document.getElementById("fc-ans");
+  const input = document.getElementById("fc-answer"), showBtn = document.getElementById("fc-show");
+  const nextBtn = document.getElementById("fc-next"), out = document.getElementById("fc-out"), count = document.getElementById("fc-count");
+  const rates = [...document.querySelectorAll(".rate button")];
+  function load() {
+    const c = cards[idx];
+    qEl.textContent = c.q; aEl.textContent = c.a; ans.hidden = true; input.value = ""; showBtn.disabled = true;
+    out.textContent = ""; rates.forEach(r => r.setAttribute("aria-pressed", "false"));
+    count.textContent = "Thẻ " + (idx + 1) + "/" + cards.length;
+  }
+  input.addEventListener("input", () => { showBtn.disabled = input.value.trim().length === 0; });
+  aEl.setAttribute("tabindex", "-1"); qEl.setAttribute("tabindex", "-1");
+  showBtn.addEventListener("click", () => { ans.hidden = false; aEl.focus(); });
+  nextBtn.addEventListener("click", () => { idx = (idx + 1) % cards.length; load(); qEl.focus(); });
+  rates.forEach(r => r.addEventListener("click", () => {
+    rates.forEach(x => x.setAttribute("aria-pressed", String(x === r)));
+    const d = parseInt(r.dataset.days, 10); const dt = new Date(); dt.setDate(dt.getDate() + d);
+    out.textContent = "Ôn lại thẻ này sau " + d + " ngày, vào " + dt.toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit" }) + ".";
+  }));
+  load();
+})();
+
+/* Quiz: practice (instant feedback) and exam (shuffled, graded on submit) */
+(function () {
+  const QS = [
+    { q: "Học có giám sát (supervised learning) huấn luyện mô hình bằng loại dữ liệu nào?", o: ["Dữ liệu không có nhãn", "Dữ liệu đã gắn nhãn", "Chỉ dữ liệu hình ảnh", "Dữ liệu sinh ngẫu nhiên"], a: 1, e: "Mô hình học ánh xạ từ dữ liệu tới nhãn đã biết." },
+    { q: "\"Ảo giác\" (hallucination) của mô hình ngôn ngữ lớn là gì?", o: ["Mô hình chạy chậm", "Mô hình tạo thông tin nghe hợp lý nhưng sai hoặc không có căn cứ", "Lỗi kết nối mạng", "Mô hình từ chối trả lời"], a: 1, e: "Mô hình sinh văn bản theo xác suất, không tự kiểm tra sự thật." },
+    { q: "Perplexity đưa ra một số liệu kèm nguồn. Cách làm nào đúng?", o: ["Chép ngay vào bài", "Mở nguồn được dẫn và đối chiếu thêm một nguồn chính thức", "Hỏi lại câu đó lần nữa", "Chọn câu trả lời dài nhất"], a: 1, e: "Nguồn được dẫn có thể không chứa đúng số liệu; cần thêm nguồn thứ hai." },
+    { q: "DOI của một bài báo dùng để làm gì?", o: ["Định danh lâu dài cho tài liệu số", "Xếp hạng tạp chí", "Mã hóa tệp PDF", "Đếm lượt trích dẫn"], a: 0, e: "DOI trỏ tới bài báo kể cả khi đường dẫn trang web thay đổi; tra tại doi.org." },
+    { q: "Một nguyên nhân phổ biến khiến hệ thống AI đưa ra kết quả thiên lệch là gì?", o: ["Màu giao diện", "Dữ liệu huấn luyện không đại diện hoặc chứa định kiến", "Tốc độ máy chủ", "Số lượng người dùng"], a: 1, e: "Mô hình học lại khuôn mẫu có trong dữ liệu, kể cả định kiến." },
+    { q: "Một prompt rõ ràng nên có những gì?", o: ["Một từ khóa duy nhất", "Bối cảnh, nhiệm vụ và định dạng kết quả mong muốn", "Càng ngắn càng tốt", "Chỉ cần viết bằng tiếng Anh"], a: 1, e: "Bối cảnh và định dạng giúp mô hình hiểu đúng yêu cầu." },
+    { q: "Spaced Repetition khuyên ôn lại theo cách nào?", o: ["Dồn vào đêm trước khi thi", "Theo khoảng cách tăng dần", "Mỗi giờ một lần", "Chỉ khi đã quên hết"], a: 1, e: "Khoảng cách tăng dần, ví dụ 1-3-7-14-30 ngày." },
+    { q: "Active Recall khác đọc lại ở điểm nào?", o: ["Tự nhớ lại trước khi xem tài liệu", "Đọc nhanh hơn", "Gạch chân nhiều hơn", "Nghe bản ghi âm"], a: 0, e: "Việc tự truy xuất từ trí nhớ là điểm khác biệt." },
+    { q: "Thông tin nào không nên nhập vào chatbot?", o: ["Định nghĩa học máy", "Họ tên kèm mã số sinh viên", "Câu hỏi về một chương", "Tên một thuật toán"], a: 1, e: "Đây là thông tin định danh cá nhân." },
+    { q: "Trong học tăng cường (reinforcement learning), tác tử học chủ yếu nhờ đâu?", o: ["Phần thưởng hoặc hình phạt khi tương tác với môi trường", "Dữ liệu gắn nhãn sẵn", "Sao chép mã nguồn", "Đọc từ điển"], a: 0, e: "Tác tử thử hành động và điều chỉnh theo phần thưởng." }
+  ];
+  const L = ["A", "B", "C", "D"];
+  const list = document.getElementById("quiz-list"), sub = document.getElementById("quiz-sub");
+  const scoreEl = document.getElementById("quiz-score"), submitBtn = document.getElementById("quiz-submit");
+  const bP = document.getElementById("mode-practice"), bE = document.getElementById("mode-exam");
+  let mode = "practice", order = QS.map((_, i) => i), answers = {};
+
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function reveal(li, qi) {
+    const Q = QS[qi], chosen = answers[qi];
+    li.querySelectorAll(".opt").forEach((lab, i) => {
+      lab.querySelector("input").disabled = true;
+      if (i === Q.a) lab.classList.add("is-right");
+      else if (i === chosen) lab.classList.add("is-wrong");
+    });
+    const v = li.querySelector(".verdict");
+    v.hidden = false; v.textContent = "";
+    const s = document.createElement("strong");
+    if (chosen === Q.a) { s.className = "ok"; s.textContent = "Đúng. "; }
+    else { s.className = "no"; s.textContent = (chosen === undefined ? "Chưa trả lời. " : "Chưa đúng. ") + "Đáp án: " + L[Q.a] + ". "; }
+    v.append(s, document.createTextNode(Q.e));
+  }
+  function tally() {
+    const done = Object.keys(answers).length;
+    const right = Object.keys(answers).filter(k => answers[k] === QS[k].a).length;
+    return { done, right };
+  }
+  function render() {
+    list.textContent = ""; answers = {}; scoreEl.textContent = "";
+    order.forEach(qi => {
+      const Q = QS[qi], li = document.createElement("li"), fs = document.createElement("fieldset"), lg = document.createElement("legend");
+      lg.textContent = Q.q; fs.appendChild(lg);
+      Q.o.forEach((txt, i) => {
+        const lab = document.createElement("label"); lab.className = "opt";
+        const inp = document.createElement("input"); inp.type = "radio"; inp.name = "q" + qi; inp.id = "q" + qi + "o" + i; inp.value = i;
+        const span = document.createElement("span"); span.textContent = L[i] + ". " + txt;
+        lab.append(inp, span); fs.appendChild(lab);
+        inp.addEventListener("change", () => {
+          answers[qi] = i;
+          if (mode === "practice") {
+            reveal(li, qi);
+            const t = tally(); scoreEl.textContent = "Đúng " + t.right + "/" + t.done + " câu đã làm (tổng " + QS.length + " câu).";
+          } else {
+            scoreEl.textContent = "Đã chọn " + tally().done + "/" + QS.length + " câu.";
+          }
+        });
+      });
+      const v = document.createElement("p"); v.className = "verdict"; v.hidden = true; v.setAttribute("aria-live", "polite");
+      fs.appendChild(v); li.appendChild(fs); list.appendChild(li);
+    });
+    submitBtn.hidden = mode !== "exam"; submitBtn.disabled = false;
+    bP.setAttribute("aria-pressed", String(mode === "practice")); bE.setAttribute("aria-pressed", String(mode === "exam"));
+    sub.textContent = mode === "practice" ? "Chế độ luyện tập: chọn đáp án để xem đúng sai và giải thích." : "Chế độ tổng hợp: câu hỏi đã xáo thứ tự, chỉ chấm khi bấm Nộp bài.";
+  }
+  function setMode(m) { mode = m; order = m === "exam" ? shuffle(QS.map((_, i) => i)) : QS.map((_, i) => i); render(); }
+  submitBtn.addEventListener("click", () => {
+    const items = [...list.children];
+    order.forEach((qi, pos) => reveal(items[pos], qi));
+    const t = tally(), miss = QS.length - t.done;
+    scoreEl.textContent = "Kết quả: đúng " + t.right + "/" + QS.length + " câu" + (miss ? " (" + miss + " câu chưa trả lời)." : ".") + " Xem giải thích ở từng câu.";
+    submitBtn.disabled = true;
+  });
+  document.getElementById("quiz-reset").addEventListener("click", () => setMode(mode));
+  bP.addEventListener("click", () => setMode("practice"));
+  bE.addEventListener("click", () => setMode("exam"));
+  document.querySelectorAll("a[data-mode]").forEach(a => a.addEventListener("click", () => setMode(a.dataset.mode)));
+  render();
+})();
+
+/* Essay -> tutor prompt */
+document.querySelectorAll("[data-essay]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const ta = document.getElementById(btn.dataset.essay);
+    const q = document.querySelector('label[for="' + btn.dataset.essay + '"]').textContent.replace(/^Câu \d+\.\s*/, "").trim();
+    if (!ta.value.trim()) { toast("Viết bài làm vào ô trước, rồi bấm sao chép."); ta.focus(); return; }
+    const text = "[CHẤM] Chấm bài tự luận sau theo thang 10.\nTiêu chí: Khái niệm (2 điểm), Phân tích (3 điểm), Đề xuất (3 điểm), Lập luận và trình bày (2 điểm).\nĐề: " + q + "\nBài làm: " + ta.value.trim();
+    copyText(text, ta, "Đã sao chép. Dán vào Project gia sư để được chấm.");
+  });
+});
+
+/* Sheet headers */
+document.getElementById("sheet-copy").addEventListener("click", () => {
+  copyText(["Chủ đề", "Ngày học", "Ôn lần 1", "Ôn lần 2", "Ôn lần 3", "Ôn lần 4", "Ôn lần 5", "Mức nhớ", "Điểm luyện tập", "Ghi chú"].join("\t"), null, "Đã sao chép. Dán vào ô A1 của bảng tính mới.");
+});
+
+/* Lesson reader: #bai-1, #bai-4 */
+(function () {
+  const GH = "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/vi/";
+  const LESSONS = {
+    "bai-1": { file: "bai-hoc/bai-1.md", title: "Giới thiệu về AI tạo sinh và mô hình ngôn ngữ lớn", src: GH + "01-introduction-to-genai/README.md" },
+    "bai-4": { file: "bai-hoc/bai-4.md", title: "Nguyên lý cơ bản về kỹ thuật viết prompt", src: GH + "04-prompt-engineering-fundamentals/README.md" }
+  };
+  const reader = document.getElementById("reader"), body = document.getElementById("reader-body");
+  const content = document.getElementById("reader-content"), titleEl = document.getElementById("reader-title");
+  const closeBtn = document.getElementById("reader-close");
+  const cache = {};
+  let lastFocus = null;
+
+  function escapeHtml(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+  function render(md) {
+    if (window.marked && typeof window.marked.parse === "function") {
+      content.innerHTML = window.marked.parse(md);
+    } else {
+      content.innerHTML = "<pre>" + escapeHtml(md) + "</pre>";
+    }
+    content.querySelectorAll("table").forEach(t => {
+      const w = document.createElement("div"); w.className = "table-scroll";
+      t.parentNode.insertBefore(w, t); w.appendChild(t);
+    });
+    content.querySelectorAll("a[href]").forEach(a => {
+      const h = a.getAttribute("href");
+      if (/^https?:/.test(h)) { a.target = "_blank"; a.rel = "noopener"; }
+      else if (h.startsWith("#")) { a.addEventListener("click", e => e.preventDefault()); }
+    });
+  }
+  function openLesson(id) {
+    const L = LESSONS[id];
+    if (reader.hidden) lastFocus = document.activeElement;
+    titleEl.textContent = L.title;
+    reader.hidden = false;
+    document.body.style.overflow = "hidden";
+    body.scrollTop = 0;
+    closeBtn.focus();
+    if (cache[id]) { render(cache[id]); return; }
+    content.innerHTML = '<p class="reader-msg">Đang tải bài…</p>';
+    fetch(L.file).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(md => { cache[id] = md; if (location.hash.slice(1) === id) render(md); })
+      .catch(() => {
+        content.innerHTML = '<p class="reader-msg">Không tải được bài. Bạn có thể đọc <a target="_blank" rel="noopener" href="' + L.src + '">bản gốc trên GitHub</a>.</p>';
+      });
+  }
+  function closeLesson() {
+    reader.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  function route() {
+    const id = location.hash.slice(1);
+    if (LESSONS[id]) openLesson(id); else if (!reader.hidden) closeLesson();
+  }
+  closeBtn.addEventListener("click", () => { location.hash = "chuong"; });
+  reader.addEventListener("keydown", e => { if (e.key === "Escape") location.hash = "chuong"; });
+  window.addEventListener("hashchange", route);
+  route();
+})();
+
+/* Spaced repetition calculator */
+(function () {
+  const gaps = [1, 3, 7, 14, 30];
+  const topic = document.getElementById("sr-topic"), date = document.getElementById("sr-date");
+  const list = document.getElementById("sr-list"), copyBtn = document.getElementById("sr-copy");
+  const pad = n => String(n).padStart(2, "0");
+  const today = new Date();
+  date.value = today.getFullYear() + "-" + pad(today.getMonth() + 1) + "-" + pad(today.getDate());
+  function parse() { const [y, m, d] = (date.value || "").split("-").map(Number); return y ? new Date(y, m - 1, d) : new Date(); }
+  const dmy = d => pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear();
+  let rows = [];
+  function render() {
+    const base = parse();
+    rows = gaps.map(g => { const d = new Date(base); d.setDate(d.getDate() + g); return { g, d }; });
+    list.innerHTML = "";
+    rows.forEach((r, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = '<span class="gap">+' + r.g + ' ngày</span><span class="d">Ôn lần ' + (i + 1) + ': ' + dmy(r.d) + '</span><span class="w"></span>';
+      li.querySelector(".w").textContent = r.d.toLocaleDateString("vi-VN", { weekday: "long" });
+      list.appendChild(li);
+    });
+  }
+  topic.addEventListener("input", render); date.addEventListener("input", render);
+  copyBtn.addEventListener("click", () => {
+    const line = [topic.value.trim() || "Chủ đề", dmy(parse())].concat(rows.map(r => dmy(r.d))).join("\t");
+    copyText(line, list, "Đã sao chép. Dán vào một dòng trống trong bảng theo dõi.");
+  });
+  render();
+})();
+</script>
+</body>
+</html>
