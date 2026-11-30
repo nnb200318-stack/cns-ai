@@ -698,9 +698,9 @@ input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); 
               <tbody>
                 <tr><td class="pair">Website → Gia sư AI</td><td><span class="kind k-link">Liên kết</span></td><td class="note">Nút mở hướng dẫn tạo Project gia sư và ChatGPT trong tab mới. Gia sư hoạt động trong ChatGPT, không phải chatbot nhúng trực tiếp trên website.</td></tr>
                 <tr><td class="pair">Website ↔ Google Drive</td><td><span class="kind k-embed">Nhúng</span> <span class="kind k-link">Liên kết</span></td><td class="note">Nhúng tệp hoặc thư mục Drive vào trang. Sinh viên xem bản đang có trên Drive.</td></tr>
-                <tr><td class="pair">Website ↔ Google Forms</td><td><span class="kind k-embed">Nhúng</span></td><td class="note">Có thể mở biểu mẫu kiểm tra và góp ý khi người quản lý cung cấp liên kết.</td></tr>
-                <tr><td class="pair">Google Forms → Sheets</td><td><span class="kind k-auto">Tự động</span></td><td class="note">Câu trả lời được ghi vào bảng tính đã liên kết với biểu mẫu. Đây là kết nối tự động duy nhất.</td></tr>
-                <tr><td class="pair">Website ↔ Google Sheets</td><td><span class="kind k-embed">Nhúng</span> <span class="kind k-link">Liên kết</span></td><td class="note">Hiển thị bảng hoặc biểu đồ; mẫu bảng theo dõi cá nhân mở bằng liên kết để tạo bản sao.</td></tr>
+                <tr><td class="pair">Website ↔ Google Forms</td><td><span class="kind k-embed">Nhúng</span></td><td class="note">Google Forms chưa được thiết lập; góp ý hiện được nhập trực tiếp vào bảng Google Sheets.</td></tr>
+                <tr><td class="pair">Google Forms → Sheets</td><td><span class="kind k-auto">Tự động</span></td><td class="note">Chỉ tự động nếu người quản lý thiết lập biểu mẫu liên kết; hiện chưa có kết nối này.</td></tr>
+                <tr><td class="pair">Website ↔ Google Sheets</td><td><span class="kind k-embed">Nhúng</span> <span class="kind k-link">Liên kết</span></td><td class="note">Mở bảng góp ý và mẫu tiến độ bằng liên kết; sinh viên tự tạo bản sao để ghi tiến độ riêng. Không tự đồng bộ dữ liệu từ website.</td></tr>
                 <tr><td class="pair">Drive → Project</td><td><span class="kind k-manual">Thủ công</span></td><td class="note">Tải tệp lên Project. Sửa tài liệu trên Drive thì phải tải lại bản mới.</td></tr>
               </tbody>
             </table>
@@ -1133,10 +1133,12 @@ Mỗi câu trả lời về kiến thức kết thúc bằng dòng "Nguồn: ...
       <div class="sheet-row">
         <div>
           <h3>Bảng theo dõi tiến độ trên Google Sheets</h3>
-          <p>Bấm "Tạo Google Sheet mới" để mở một bảng tính trống trong Drive của bạn, rồi "Sao chép tiêu đề cột" và dán vào ô A1. Các cột: <code>Chủ đề</code> <code>Ngày học</code> <code>Ôn lần 1–5</code> <code>Mức nhớ</code> <code>Điểm luyện tập</code> <code>Ghi chú</code>. Bảng nằm trong tài khoản của bạn, người khác không thấy.</p>
+          <p>Mẫu Google Sheets có sẵn 6 mô-đun Marketing, ngày học, 5 mốc ôn tự động, mức nhớ, điểm, ghi chú, trạng thái và tỷ lệ hoàn thành. Bấm tạo bản sao để ghi tiến độ riêng trong Drive của bạn. Nếu chưa được cấp quyền xem mẫu, hãy yêu cầu quyền truy cập hoặc dùng bảng trống.</p>
         </div>
         <div class="sheet-actions">
-          <a class="btn btn-primary" data-link="sheets" href="https://sheets.new">Tạo Google Sheet mới</a>
+          <a class="btn btn-primary" data-link="sheets" href="https://docs.google.com/spreadsheets/d/1G0XDaFx4Grd6d8NNtqvhM_dSu9jiZG-GiTLbb_soqkg/copy">Tạo bản sao bảng tiến độ</a>
+          <a class="btn btn-secondary btn-sm" href="https://docs.google.com/spreadsheets/d/1G0XDaFx4Grd6d8NNtqvhM_dSu9jiZG-GiTLbb_soqkg/edit" target="_blank" rel="noopener">Xem bảng mẫu</a>
+          <a class="btn-quiet" href="https://sheets.new" target="_blank" rel="noopener">Tạo bảng trống →</a>
           <button class="copy-btn" id="sheet-copy"><svg class="i"><use href="#i-copy"/></svg>Sao chép tiêu đề cột</button>
         </div>
       </div>
@@ -1149,15 +1151,16 @@ Mỗi câu trả lời về kiến thức kết thúc bằng dòng "Nguồn: ...
       <div class="feedback">
         <div>
           <h2 id="gy-title">Góp ý để hệ thống tốt hơn</h2>
-          <p>Phiếu góp ý không yêu cầu họ tên. Ý kiến của bạn được dùng để chỉnh lại gia sư AI và trang web.</p>
+          <p>Bảng góp ý Google Sheets không yêu cầu họ tên. Mỗi người có quyền chỉnh sửa nhập một dòng đánh giá và đề xuất. Nếu chưa có quyền, hãy yêu cầu quyền truy cập. Không nhập thông tin cá nhân.</p>
         </div>
         <div>
           <ul>
             <li><span class="scale">1–5</span><span>Gia sư AI giúp bạn hiểu kiến thức Marketing đến mức nào.</span></li>
             <li><span class="scale">1–5</span><span>Trang web có dễ dùng trên máy tính và điện thoại không.</span></li>
-            <li><span class="scale">Mở</span><span>Bạn muốn thêm, bớt hay sửa điều gì.</span></li>
+            <li><span class="scale">1–5</span><span>Bài tập và flashcard hữu ích đến mức nào.</span></li>
+            <li><span class="scale">Mở</span><span>Nội dung cần cải thiện và đề xuất của bạn.</span></li>
           </ul>
-          <a class="btn btn-primary" data-link="feedback" href="#">Mở phiếu góp ý</a>
+          <a class="btn btn-primary" data-link="feedback" href="https://docs.google.com/spreadsheets/d/10hRLSilmWMtRqyhM_MWsQu0c4GiFFglT4e3mL-iDG_c/edit">Mở bảng góp ý</a>
         </div>
       </div>
     </div>
@@ -1191,7 +1194,7 @@ Mỗi câu trả lời về kiến thức kết thúc bằng dòng "Nguồn: ...
     </div>
     <div class="foot-note">
       <p>Nội dung do AI tạo ra có thể sai. Luôn đối chiếu với giáo trình và tài liệu chính thức của học phần.</p>
-      <p>Các nút có nhãn "Chưa gắn link" sẽ hoạt động sau khi điền đường dẫn vào mục <code>LINKS</code> ở đầu phần mã script của trang.</p>
+      <p>Bảng góp ý và bảng tiến độ dùng quyền truy cập Google Drive. Website không tự lưu dữ liệu vào Google Sheets.</p>
     </div>
   </div>
 </footer>
@@ -1214,8 +1217,8 @@ Mỗi câu trả lời về kiến thức kết thúc bằng dòng "Nguồn: ...
 <script>
 /* ==== ĐIỀN ĐƯỜNG DẪN THẬT VÀO ĐÂY ==== */
 const LINKS = {
-  sheets: "",         // Mẫu Google Sheets theo dõi (đuôi /copy). Để trống thì nút mở sheets.new
-  feedback: ""        // Google Forms: phiếu góp ý (đường dẫn viewform)
+  sheets: "https://docs.google.com/spreadsheets/d/1G0XDaFx4Grd6d8NNtqvhM_dSu9jiZG-GiTLbb_soqkg/copy", // Bản sao cá nhân của mẫu tiến độ
+  feedback: "https://docs.google.com/spreadsheets/d/10hRLSilmWMtRqyhM_MWsQu0c4GiFFglT4e3mL-iDG_c/edit" // Bảng góp ý Google Sheets
 };
 const LINK_NAMES = {
   gpt: "gia sư AI", drive: "thư mục Google Drive", forms_chuong: "Google Forms luyện tập",
@@ -1622,7 +1625,7 @@ document.querySelectorAll("[data-essay]").forEach(btn => {
 
 /* Sheet headers */
 document.getElementById("sheet-copy").addEventListener("click", () => {
-  copyText(["Chủ đề", "Ngày học", "Ôn lần 1", "Ôn lần 2", "Ôn lần 3", "Ôn lần 4", "Ôn lần 5", "Mức nhớ", "Điểm luyện tập", "Ghi chú"].join("\t"), null, "Đã sao chép. Dán vào ô A1 của bảng tính mới.");
+  copyText(["Chủ đề", "Ngày học", "Ôn lần 1", "Ôn lần 2", "Ôn lần 3", "Ôn lần 4", "Ôn lần 5", "Mức nhớ", "Điểm luyện tập /10", "Ghi chú", "Trạng thái"].join("\t"), null, "Đã sao chép. Dán vào ô A1 của bảng tính mới.");
 });
 
 /* Lesson reader: six Marketing modules */
